@@ -43,21 +43,17 @@ body.fs svg{width:min(100%,calc(100vh - 200px));width:min(100%,calc(100svh - 200
 .sl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sl button{padding:10px 6px;font-size:13px}
 #sv{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:calc(100% - 20px);max-width:420px;max-height:75vh;overflow:auto;z-index:30;margin:0;background:#151829;box-shadow:0 0 0 100vmax #000a,0 10px 40px #000}
 #mdesc{text-align:center;font-size:12px;color:var(--mut);margin:2px 0 0}#mdesc:empty{display:none}
-#soundbox{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 24px);max-width:430px;max-height:86vh;overflow:auto;z-index:40;background:#151829;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 0 0 100vmax #000c,0 12px 50px #000}
-#soundbox[hidden]{display:none}.shead{display:flex;align-items:center;gap:8px;margin-bottom:10px}.shead b{flex:1;letter-spacing:.14em;text-transform:uppercase;font-size:12px}.srow{display:flex;gap:7px;overflow-x:auto;padding:3px 0 9px}.srow button{white-space:nowrap;padding:8px 11px;font-size:12px}.srow button.on{background:var(--amb);color:#1a0d00;border-color:var(--amb)}#soundlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sounditem{display:flex;align-items:center;gap:5px;padding:8px!important;text-align:left;font-size:12px}.sounditem span{flex:1}.sounditem small{color:var(--mut)}#soundhint{font-size:11px;color:var(--mut);margin:8px 2px 2px}
-
 @media (prefers-reduced-motion:reduce){.d{transition:none}.sw{display:none}.rg{transition:none}.bhr{animation:none}.bi{animation-duration:.01s}}
 </style></head><body><main>
 <h1>Celluloïd <span>Circles</span></h1>
 <svg id="c" viewBox="0 0 380 380" role="img" aria-label="Séquenceur circulaire"></svg><div id="mdesc"></div>
 <div id="ctl"><div class="row"><button id="pl">Lecture</button><button id="gh">Vélo 100%</button><button id="rl">Roll ×1</button><button id="ch">Chance 100%</button><button id="op">Ouvert</button><button id="un">Annuler</button><button id="cl">Effacer</button><button id="ex">Export</button><div class="seg" id="sg"></div></div>
-<div class="row"><label>Cadence <input id="bp" type="range" min="60" max="140" value="88"><b id="bv">88</b></label><label>Swing <input id="sw" type="range" min="0" max="100" value="0"></label><button id="dl">Dilla</button><button id="bh">Trou noir</button><button id="sb">Modèles</button><button id="sndpick">Sons & kits</button><button id="fx" class="on">Effets</button><button id="fz">Plein écran</button></div></div>
+<div class="row"><label>Cadence <input id="bp" type="range" min="60" max="140" value="88"><b id="bv">88</b></label><label>Swing <input id="sw" type="range" min="0" max="100" value="0"></label><button id="dl">Dilla</button><button id="bh">Trou noir</button><button id="sb">Modèles</button><button id="fx" class="on">Effets</button><button id="fz">Plein écran</button></div></div>
 <div class="row" id="chips"></div>
 <div class="wf" id="wf" hidden><div class="wh"><b id="wt"></b><button id="wl">Écouter</button><button id="wx">Fermer</button></div><canvas id="wc" width="360" height="96"></canvas></div>
 <div class="wf" id="sv" hidden><div class="wh"><b>Modèles et sauvegardes</b><button id="sx">Fermer</button></div><div class="wh" style="margin:0 0 8px"><b>Modèles</b><button id="mb" hidden>Retour avant modèle</button></div><div class="sl" id="ml"></div><div class="wh" style="margin:14px 0 8px"><b>À la…</b></div><div class="sl" id="al"></div><div class="wh" style="margin:14px 0 8px"><b>Emplacements</b><button id="sm">Mode : sauver</button></div><div class="sl" id="sl"></div><div class="wh" style="margin:8px 0 0"><button id="se">Exporter .json</button><button id="si">Importer</button></div><input id="sf" type="file" accept=".json,application/json" hidden></div>
 <div class="kh"><div id="kt"></div><button id="mu">Mute</button><button id="so">Solo</button></div><div class="kn" id="kn"></div>
 <input id="fi" type="file" accept="audio/*" hidden>
-<div id="soundbox" hidden><div class="shead"><b>Banque de sons</b><button id="soundclose">Fermer</button></div><div style="font-size:11px;color:var(--mut);margin:0 0 5px">10 kits · 20 variations par instrument · sons générés dans le navigateur</div><div class="srow" id="kitchoices"></div><div class="srow" id="instchoices"></div><div id="soundlist"></div><div id="soundhint">Choisis un son pour le remplacer sur la piste sélectionnée. Le pattern reste intact.</div></div>
 </main>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',TAU=Math.PI*2;
@@ -358,39 +354,6 @@ const _as=applyState;applyState=function(s){const d=$('mdesc');if(d)d.textConten
 const g=$('al');
 if(g){const wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:12px;color:var(--mut)';wrap.innerHTML='<label for="alv">Variation</label><select id="alv" style="flex:1;min-width:0;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:8px;font:inherit"><option value="fidèle">Fidèle</option><option value="libre">Libre</option><option value="mutant">Mutant</option></select>';
 g.parentNode.insertBefore(wrap,g);S.forEach(m=>{const b=document.createElement('button');b.textContent=m.n;b.onclick=()=>{prevS=state();const mode=$('alv').value;applyState(vary(build(m),mode));$('mdesc').textContent=m.n+' · '+m.d+' · '+mode;$('mb').hidden=false;$('sv').hidden=true};g.appendChild(b)})}
-})();
-
-/* Banque intégrée : 10 familles de kits et 20 sons génératifs par instrument. */
-(function(){
-const kits=[
- ['Dusty Soul',.82,.35,.55,.42],['NY Boom Bap',.62,.52,.48,.58],['Raw Basement',.95,.72,.68,.34],['Jazz Room',.48,.28,.35,.3],['Dark Tape',.9,.62,.6,.5],['Memphis Dirt',1,.82,.8,.72],['Clean Breaks',.38,.22,.28,.2],['Lo-Fi Vinyl',.72,.5,.5,.62],['Hard Drums',.78,.9,.72,.42],['Future Dust',.55,.42,.8,.82]
-];
-const instruments=[{name:'Kick',idx:0},{name:'Snare',idx:1},{name:'Clap',idx:2},{name:'Hi-hat',idx:3}];
-let kit=+(localStorage.getItem('cc_sound_kit')||0),inst=0,chosen=[3,5,4,7],cache=new Map();
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function makeSound(type,num,k){
- const key=[type,num,k].join(':');if(cache.has(key))return cache.get(key);
- const sr=22050,dur=type===0?.85:type===1?.58:type===2?.48:.32,n=Math.floor(sr*dur),b=ac.createBuffer(1,n,sr),d=b.getChannelData(0),pr=kits[k],v=(num-9.5)/9.5,seed=(k+1)*137+(type+1)*71+num*19;
- let z=seed;const rnd=()=>{z=(z*1664525+1013904223)>>>0;return z/4294967296*2-1};
- for(let i=0;i<n;i++){
-  const t=i/sr,noise=rnd(),variant=1+v*.23,grit=pr[4],body=pr[1],air=pr[2],decay=pr[3];let y=0;
-  if(type===0){const f0=(42+num*2.15+pr[1]*18)*variant,f1=f0*(2.3+body);const freq=f0+(f1-f0)*Math.exp(-t*(23+num*.8));const phase=2*Math.PI*(f0*t+(f1-f0)*(1-Math.exp(-t*(23+num*.8)))/(23+num*.8));y=Math.sin(phase)*Math.exp(-t*(4.5+decay*5))*.88+noise*Math.exp(-t*95)*(.08+grit*.12);y+=Math.sin(2*Math.PI*(freq*2.01)*t)*Math.exp(-t*18)*.09;
-  }else if(type===1){const env=Math.exp(-t*(7+decay*9));const tone=Math.sin(2*Math.PI*(155+num*4+body*90)*t)*Math.exp(-t*12);y=(noise*(.72+air*.22)+tone*.28)*env*(.8+grit*.2);y+=noise*Math.exp(-t*75)*.13;
-  }else if(type===2){let burst=0;for(let q=0;q<4;q++){const dt=t-q*(.012+num*.00035);if(dt>=0)burst+=Math.exp(-dt*(24+decay*25))*(q===0?1:.55)}y=noise*burst*(.45+air*.4)+Math.sin(2*Math.PI*(720+num*27)*t)*Math.exp(-t*22)*.08;
-  }else{const env=Math.exp(-t*(18+decay*28));const metallic=(Math.sin(2*Math.PI*(6300+num*125)*t)+Math.sin(2*Math.PI*(8420+num*97)*t)*.6+Math.sin(2*Math.PI*(10300+num*73)*t)*.4)/2;y=(noise*.65+metallic*.35)*env*(.65+air*.45);y*=t<.003?1:1;}
-  // Subtle kit-specific saturation and deterministic level variation.
-  const drive=1+grit*5;y=Math.tanh(y*drive)*(type===0?.9:type===3?.46:.7);d[i]=y;
- }
- let peak=0;for(let i=0;i<n;i++)peak=Math.max(peak,Math.abs(d[i]));if(peak)for(let i=0;i<n;i++)d[i]=d[i]/peak*.88;
- cache.set(key,b);return b;
-}
-function assign(type,num,k,show=true){init();const i=instruments[type].idx,x=T[i],b=makeSound(type,num,k);x.buf=b;x.raw=wav(b).buffer;x.name=kits[k][0]+' · '+instruments[type].name+' '+String(num+1).padStart(2,'0');x.ng=norm(b);x.a=0;x.b=1;chosen[type]=num;sel=i;showM=false;wfT=-1;draw();ui();localStorage.setItem('cc_sound_kit',String(k));localStorage.setItem('cc_sound_choices',JSON.stringify(chosen));if(show)hint('Son chargé : '+x.name)}
-function hint(t){$('soundhint').textContent=t}
-function render(){const kc=$('kitchoices'),ic=$('instchoices'),ls=$('soundlist');kc.innerHTML='';ic.innerHTML='';ls.innerHTML='';kits.forEach((v,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+v[0];b.classList.toggle('on',i===kit);b.onclick=()=>{kit=i;localStorage.setItem('cc_sound_kit',String(kit));chosen=[3,5,4,7];instruments.forEach((_,t)=>assign(t,chosen[t],kit,false));render();hint('Kit '+v[0]+' chargé. Tu peux maintenant changer chaque son séparément.')};kc.appendChild(b)});instruments.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.name;b.classList.toggle('on',i===inst);b.onclick=()=>{inst=i;render()};ic.appendChild(b)});for(let n=0;n<20;n++){const b=document.createElement('button');b.className='sounditem';const title=document.createElement('span');title.textContent=instruments[inst].name+' '+String(n+1).padStart(2,'0');const sub=document.createElement('small');sub.textContent=chosen[inst]===n?'Actuel':'▶';b.append(title,sub);b.onclick=()=>{init();const buf=makeSound(inst,n,kit),src=ac.createBufferSource(),g=ac.createGain();src.buffer=buf;g.gain.value=.8;src.connect(g);g.connect(ac.destination);src.start();assign(inst,n,kit);render()};ls.appendChild(b)}}
-$('sndpick').onclick=()=>{$('soundbox').hidden=false;render()};$('soundclose').onclick=()=>{$('soundbox').hidden=true};
-try{const a=JSON.parse(localStorage.getItem('cc_sound_choices')||'null');if(Array.isArray(a)&&a.length===4)chosen=a.map(v=>clamp(+v||0,0,19))}catch(_){}
-// Le kit est appliqué au premier lancement seulement ; les samples personnels restaurés gardent la priorité.
-window.ccApplySoundKit=(k)=>{kit=clamp(k|0,0,9);instruments.forEach((_,t)=>assign(t,chosen[t],kit,false));render()};
 })();
 
 /* Kit mémorisé : les samples chargés sur les pistes restent dans le navigateur (IndexedDB) et reviennent seuls */
