@@ -332,6 +332,63 @@ button.on {
 #comicfx{background:#FFD34E;color:#24150d}
 #comicfx.off{background:#31545A;color:#FFF2D6;filter:saturate(.5)}
 
+
+/* PHYSICAL COMIC DIALS — illustrated rotary controls */
+.kn {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px 7px; padding:17px 9px 16px;
+  background:
+    radial-gradient(#fff2d61b .8px,transparent 1px) 0 0/5px 5px,
+    linear-gradient(145deg,#0d303a,#164650 58%,#0b2933);
+}
+.kw {min-width:0;gap:7px;}
+.kw .dial-label {
+  min-height:20px;display:flex;align-items:center;justify-content:center;
+  width:100%;font-size:clamp(9px,2.7vw,12px);line-height:1.05;
+  color:#fff0cf;letter-spacing:.035em;text-align:center;
+  text-shadow:2px 2px 0 #071a20,-1px -1px 0 #071a20;
+}
+.knob {
+  width:clamp(76px,22vw,94px);height:clamp(76px,22vw,94px);
+  border:5px solid #071a20;border-radius:50%;position:relative;
+  touch-action:none;cursor:ns-resize;isolation:isolate;
+  background:
+    conic-gradient(from -135deg,#ffd34e 0deg 95deg,#f45b2a 95deg 135deg,#ffd34e 135deg 270deg,transparent 270deg),
+    #071a20;
+  box-shadow:0 5px 0 #050f13,0 8px 0 #0008,inset 0 2px 0 #fff6;
+}
+.knob:before {
+  content:'';position:absolute;inset:7px;border-radius:50%;z-index:0;
+  border:3px solid #071a20;
+  background:
+    radial-gradient(circle at 30% 24%,#ffffff35,transparent 35%),
+    linear-gradient(145deg,#20c9b0 0%,#167b78 42%,#123b45 43%,#0b2933 100%);
+  box-shadow:inset 0 4px 7px #ffffff22,inset 0 -7px 10px #0008,2px 3px 0 #0008;
+}
+.knob:after {
+  content:'';position:absolute;inset:-10px;border-radius:50%;z-index:-1;
+  background:repeating-conic-gradient(from -135deg,#ffd34e 0deg 3deg,transparent 3deg 25deg);
+  mask:radial-gradient(circle,transparent 0 54%,#000 56% 61%,transparent 63%);
+  opacity:.9;
+}
+.knob i {
+  position:absolute;z-index:2;left:50%;top:9px;width:10px;height:17px;
+  margin-left:-5px;border-radius:2px 2px 1px 1px;
+  background:#ffd34e;border:2px solid #071a20;
+  box-shadow:2px 2px 0 #071a20;
+  transform-origin:50% calc(100% + 24px);
+}
+.kw .dial-readout {
+  display:block;min-width:78%;padding:5px 7px 6px;
+  border:3px solid #071a20;border-radius:9px 7px 10px 7px;
+  background:#050f13;color:#fff0cf;text-align:center;
+  font-family:'Arial Black','Trebuchet MS',sans-serif;
+  font-size:clamp(12px,3.3vw,16px);font-weight:1000;line-height:1.1;
+  text-shadow:1px 1px 0 #071a20;box-shadow:2px 3px 0 #071a20,inset 0 1px 0 #ffffff1a;
+}
+.knob:active {filter:brightness(1.12);}
+@media(max-width:350px){.kn{gap:15px 3px;padding:14px 5px}.knob{width:70px;height:70px}.knob i{transform-origin:50% calc(100% + 21px)}}
+
 </style></head><body><main id="cabinet">
 <header class="brand"><div class="brand-type"><div class="brand-kicker">THE BOOM BAP MACHINE</div><h1>Celluloïd <span>Circles</span></h1><div class="brand-sub">A HAND-DRAWN RHYTHM MACHINE · EST. 1974</div></div></header>
 <svg id="c" viewBox="0 0 380 380" role="img" aria-label="Séquenceur circulaire"></svg><div id="mdesc"></div>
@@ -505,10 +562,11 @@ if(libraryReady)refreshSampleMenus();
 const mb=document.createElement('button');mb.className='chip'+(showM?' on':'');mb.style.borderLeftColor=M.c;mb.textContent='Master';mb.onclick=()=>{showM=true;arm=null;draw();ui()};h.appendChild(mb);
 const wp=T[wfT];$('wf').hidden=!(wp&&wp.buf);if(wp&&wp.buf){$('wt').textContent=wp.n;drawWf()}
 const x=showM?M:T[sel],kn=$('kn');$('kt').textContent=x.n;$('kt').style.color=x.c;$('mu').hidden=$('so').hidden=showM;const tm=T[sel];$('mu').classList.toggle('on',!showM&&!!tm.mute);$('so').classList.toggle('on',!showM&&!!tm.solo);kn.innerHTML='';
-x.l.forEach((l,j)=>{if(x.smp&&j==2)return;const w=document.createElement('div'),k=document.createElement('div'),i=document.createElement('i'),lb=document.createElement('span');
-w.className='kw';k.className='knob';k.style.setProperty('--c',x.c);k.appendChild(i);lb.textContent=l;w.append(k,lb);kn.appendChild(w);
-const set=()=>{i.style.transform='rotate('+(-135+x.p[j]*270)+'deg)';k.style.setProperty('--v',x.p[j]*100);if(x===M)applyM();save()};set();let y0,v0;
-k.onpointerdown=e=>{init();k.setPointerCapture(e.pointerId);y0=e.clientY;v0=x.p[j]};
+x.l.forEach((l,j)=>{if(x.smp&&j==2)return;const w=document.createElement('div'),k=document.createElement('div'),i=document.createElement('i'),lb=document.createElement('span'),read=document.createElement('b');
+w.className='kw';lb.className='dial-label';lb.textContent=l.toUpperCase();k.className='knob';k.style.setProperty('--c',x.c);k.appendChild(i);read.className='dial-readout';w.append(lb,k,read);kn.appendChild(w);
+const valueText=()=>{const v=x.p[j];if(x===M&&l==='Bits')return (4+Math.round(v*12))+' bit';if(x===M&&l==='Downsample')return (1+Math.round(v*48))+'x';if(x===M&&l==='Mix')return Math.round(v*100)+' %';return Math.round(v*100)+' %'};
+const set=()=>{i.style.transform='rotate('+(-135+x.p[j]*270)+'deg)';k.style.setProperty('--v',x.p[j]*100);read.textContent=valueText();k.setAttribute('aria-label',l+' '+valueText());if(x===M)applyM();save()};set();let y0,v0;
+k.onpointerdown=e=>{init();k.setPointerCapture(e.pointerId);y0=e.clientY;v0=x.p[j];e.preventDefault()};
 k.onpointermove=e=>{if(y0==null)return;x.p[j]=Math.max(0,Math.min(1,v0+(y0-e.clientY)/140));set()};
 k.onpointerup=()=>{if(y0==null)return;y0=null;if(!playing&&x!==M)trig(sel,ac.currentTime,1)};k.onpointercancel=()=>{y0=null}})}
 function cloneHits(){return H.map(a=>a.map(h=>({f:h.f,v:h.v,o:h.o,r:h.r,c:h.c,s:h.s})));}
