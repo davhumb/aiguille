@@ -407,6 +407,65 @@ button.on {
 #kn .knob:active{filter:brightness(1.12) saturate(1.08)!important}
 @media(min-width:430px){#kn .knob{width:104px!important;height:104px!important}}
 
+
+/* COMIC SPRITE SKIN — sprite art as the button surface; HTML labels stay live */
+#ctl button,#patterns button,#songline button,#sv button,#chips .plus,#sg button{
+  position:relative!important;
+  border:0!important;
+  border-radius:0!important;
+  background-color:transparent!important;
+  background-image:url('./assets/button-cream.png')!important;
+  background-size:100% 100%!important;
+  background-repeat:no-repeat!important;
+  box-shadow:none!important;
+  color:#102b35!important;
+  text-shadow:none!important;
+  font-family:"Arial Black","Trebuchet MS",sans-serif!important;
+  font-weight:1000!important;
+  padding:12px 15px!important;
+  min-height:48px;
+  filter:none!important;
+}
+#ctl button:before,#patterns button:before,#songline button:before,#sv button:before,#chips .plus:before,#sg button:before{
+  display:none!important;
+}
+#ctl button:active,#patterns button:active,#songline button:active,#sv button:active,#chips .plus:active,#sg button:active{
+  transform:translateY(2px) scale(.985)!important;
+  filter:brightness(1.08)!important;
+}
+#pl{background-image:url('./assets/button-teal.png')!important;color:#fff2d6!important;min-width:92px}
+#pl.on{background-image:url('./assets/button-orange.png')!important;color:#fff2d6!important}
+#gh,#rl,#ch{background-image:url('./assets/button-yellow.png')!important}
+#op,#un,#songclear,#fz,#sb{background-image:url('./assets/button-cream.png')!important}
+#cl,#bh{background-image:url('./assets/button-orange.png')!important;color:#fff2d6!important}
+#ex{background-image:url('./assets/button-yellow.png')!important}
+#cr{background-image:url('./assets/button-teal.png')!important;color:#fff2d6!important}
+#cr.on{background-image:url('./assets/button-orange.png')!important}
+#songadd{background-image:url('./assets/button-teal.png')!important;color:#fff2d6!important}
+#patterns button{
+  flex:1 1 36px!important;
+  min-height:58px!important;
+  padding:8px 4px!important;
+  background-image:url('./assets/button-teal.png')!important;
+  color:#fff2d6!important;
+}
+#patterns button.on{
+  background-image:url('./assets/button-orange.png')!important;
+  color:#fff2d6!important;
+}
+#songline button{background-image:url('./assets/button-teal.png')!important;color:#fff2d6!important;min-height:42px!important}
+#chips .plus{
+  background-image:url('./assets/button-orange.png')!important;
+  color:#fff2d6!important;
+  min-width:42px!important;
+  min-height:48px!important;
+  padding:4px!important;
+}
+#sg button{background-image:url('./assets/button-cream.png')!important;min-height:38px!important;padding:7px 10px!important}
+#sg button.on{background-image:url('./assets/button-teal.png')!important;color:#fff2d6!important}
+/* The user asked to remove these two controls from the visible face. */
+#fx,#comicfx{display:none!important}
+
 </style></head><body><main id="cabinet">
 <header class="brand"><div class="brand-type"><div class="brand-kicker">THE BOOM BAP MACHINE</div><h1>Celluloïd <span>Circles</span></h1><div class="brand-sub">A HAND-DRAWN RHYTHM MACHINE · EST. 1974</div></div></header>
 <svg id="c" viewBox="0 0 380 380" role="img" aria-label="Séquenceur circulaire"></svg><div id="mdesc"></div>
