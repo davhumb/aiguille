@@ -328,22 +328,12 @@ button.on {
 }
 
 
-/* COMIC FX: animated hardware meter and responsive cabinet */
-#visualbar{display:flex;align-items:center;gap:9px;margin:0 auto 9px;padding:7px 10px;max-width:360px;background:#0d252c;border:3px solid #071A20;border-radius:9px 14px 8px 12px;box-shadow:3px 3px 0 #071A20;color:#FFF2D6;font:900 9px "Arial Black",sans-serif;letter-spacing:.1em}
-#vumeter{height:13px;flex:1;display:flex;align-items:center;gap:3px;padding:2px 4px;background:#071A20;border:1px solid #071A20;border-radius:4px;overflow:hidden}
-#vumeter i{display:block;width:6%;height:4px;background:#20C9B0;border-radius:1px;opacity:.3;transform-origin:left;transition:height .07s,opacity .07s}
-#visualbar.hit #vumeter i{height:11px;opacity:1}
-#visualbar.hit #vumeter i:nth-child(3n){background:#FFD34E}
-#visualbar.hit #vumeter i:nth-child(4n){background:#FF7139}
-#cabinet.beat-hit{animation:cabinet-bump .13s ease-out}
-@keyframes cabinet-bump{0%{transform:translate(0,0)}35%{transform:translate(1px,-1px) rotate(.12deg)}100%{transform:none}}
+/* COMIC FX — impacts graphiques sans déplacement de l'interface */
 #comicfx{background:#FFD34E;color:#24150d}
 #comicfx.off{background:#31545A;color:#FFF2D6;filter:saturate(.5)}
-@media(prefers-reduced-motion:reduce){#cabinet.beat-hit{animation:none}#vumeter i{transition:none}}
 
 </style></head><body><main id="cabinet">
 <header class="brand"><div class="brand-type"><div class="brand-kicker">THE BOOM BAP MACHINE</div><h1>Celluloïd <span>Circles</span></h1><div class="brand-sub">A HAND-DRAWN RHYTHM MACHINE · EST. 1974</div></div></header>
-<div id="visualbar"><span>LEVEL</span><div id="vumeter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>CC-74</span></div>
 <svg id="c" viewBox="0 0 380 380" role="img" aria-label="Séquenceur circulaire"></svg><div id="mdesc"></div>
 <div id="ctl"><div class="row"><button id="pl">Lecture</button><button id="gh">Vélo 100%</button><button id="rl">Roll ×1</button><button id="ch">Chance 100%</button><button id="op">Ouvert</button><button id="un">Annuler</button><button id="cl">Effacer</button><button id="ex">Export</button><div class="seg" id="sg"></div></div>
 <div class="row"><label>Cadence <input id="bp" type="range" min="60" max="140" value="88"><b id="bv">88</b></label><label>Swing <input id="sw" type="range" min="0" max="100" value="0"></label><button id="bh">Trou noir</button><button id="cr">Crusher OFF</button><button id="sb">Modèles</button><button id="fx" class="on">Effets</button><button id="comicfx">Comic ON</button><button id="fz">Plein écran</button></div></div>
@@ -429,7 +419,7 @@ const sd=()=>60/bpm/(N/4),swv=(s,i)=>(s%2&&N!==12)?Math.min(1,swing+(i==null?0:T
 function sched(){while(next<ac.currentTime+.25){const sw=swv(step);
 T.forEach((x,i)=>H[i].forEach(h=>{const r=h.f*N,k=Math.round(r);if(k%N===step&&!gone(h)&&(h.c==null||h.c>=1||Math.random()<h.c)){const n=h.r||1,t0=next+swv(step,i)+(r-k)*sd()+tm(i,h),vv=h.v*vm(h);for(let j=0;j<n;j++)trig(i,t0+j*sd()/n,vv*(1-.1*j),h.o&&j==0)}}));
 q.push({t:next,s:step});next+=sd();step=(step+1)%N;if(step===0){barN++;bhTick(next);if(song.length){if(barN>=song.length){playing=false;clearInterval(timer);$('pl').textContent='Lecture';$('pl').classList.remove('on');storePattern();barN=0;break}else{const target=song[barN];if(target!==activePattern){storePattern();activePattern=target;(patterns[target]||[]).forEach((a,j)=>{H[j].length=0;(a||[]).forEach(h=>H[j].push({...h}))});renderPatterns();draw()}}}}}}
-function flash(s){let hit=false,kick=false;T.forEach((x,i)=>H[i].forEach(h=>{if(aud(i)&&h.el&&Math.round(h.f*N)%N===s){hit=true;if(i===0)kick=true;const e=h.el;e.classList.add('f');setTimeout(()=>e.classList.remove('f'),110);if(comicFx)fxHit(i,h)}}));if(hit){const v=$('visualbar');v.classList.add('hit');clearTimeout(v._off);v._off=setTimeout(()=>v.classList.remove('hit'),105);if(kick){const cab=$('cabinet');cab.classList.remove('beat-hit');void cab.offsetWidth;cab.classList.add('beat-hit')}}}
+function flash(s){T.forEach((x,i)=>H[i].forEach(h=>{if(aud(i)&&h.el&&Math.round(h.f*N)%N===s){const e=h.el;e.classList.add('f');setTimeout(()=>e.classList.remove('f'),110);if(comicFx)fxHit(i,h)}}))}
 function frame(){if(playing){const now=ac.currentTime;while(q.length&&q[0].t<=now){cur=q.shift();flash(cur.s)}
 if(cur){headA=(cur.s+Math.min(1,(now-cur.t)/sd()))/N*360;head.setAttribute('transform','rotate('+headA+' 190 190)')}}requestAnimationFrame(frame)}
 function el(n,a,cl,pa){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(cl)e.setAttribute('class',cl);(pa||$('c')).appendChild(e);return e}
