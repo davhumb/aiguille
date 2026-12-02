@@ -499,7 +499,10 @@ T.forEach((x,i)=>{if(!vis(x))return;const on=i===sel&&!showM,ro=x.r+9,ri=x.r-9;
   const active=H[i].find(h=>!gone(h)&&Math.round(h.f*N)%N===st);
   const base=(st%2===0)?'#174c59':'#103944';
   const fill=active?(x.c):base;
-  const path=el('path',{d:sectorPath(ro,ri,a0,a1),fill,stroke:'#071a20','stroke-width':2.2,'stroke-linejoin':'round',style:(active?(active.v<.4?'fill-opacity:.48':active.v<.7?'fill-opacity:.72':'fill-opacity:1'):'')+(active&&active.o?';stroke:#fff2d6;stroke-width:3':'')},active?'d':'tile');
+  const path=el('path',{d:sectorPath(ro,ri,a0,a1),fill,stroke:'#071a20','stroke-width':2.2,'stroke-linejoin':'round','data-track':i,'data-step':st,style:(active?(active.v<.4?'fill-opacity:.48':active.v<.7?'fill-opacity:.72':'fill-opacity:1'):'')+(active&&active.o?';stroke:#fff2d6;stroke-width:3':'')},active?'d':'tile');
+  // Invisible, full-width tap target: the visual gap remains, but a finger
+  // does not need pixel-perfect accuracy to hit the intended cell.
+  el('path',{d:sectorPath(ro+2,ri-2,(st-.5)/N*TAU,(st+.5)/N*TAU),fill:'transparent',stroke:'transparent','stroke-width':7,'pointer-events':'all','data-track':i,'data-step':st,'data-hit':'1'});
   if(active){active.el=path;if(arm&&arm.h===active){path.setAttribute('stroke','#fff2d6');path.setAttribute('stroke-width','4');path.setAttribute('filter','drop-shadow(0 0 7px #fff2d6)')}}
  }
 });
@@ -518,62 +521,60 @@ el('line',{x1:190,y1:190,x2:190,y2:22,stroke:'#ffb347','stroke-width':2.8,'strok
 function geo(e){const b=$('c').getBoundingClientRect(),k=380/b.width,dx=(e.clientX-b.left)*k-190,dy=(e.clientY-b.top)*k-190;let a=Math.atan2(dx,-dy)/TAU*N;if(a<0)a+=N;return{r:Math.hypot(dx,dy),a}}
 const wr=d=>((d+N/2)%N+N)%N-N/2;
 
+
 let cellGesture=null;
+function stepHitAt(x,y){
+  const node=document.elementFromPoint(x,y);
+  const hit=node&&node.closest?node.closest('#c [data-hit="1"]'):null;
+  if(!hit)return null;
+  return {ti:+hit.getAttribute('data-track'),step:+hit.getAttribute('data-step')};
+}
 $('c').addEventListener('pointerdown',e=>{
   init();
-  const g=geo(e);
-  let ti=-1,bd=Infinity;
-  T.forEach((x,i)=>{
-    const d=Math.abs(g.r-x.r);
-    if(d<bd){bd=d;ti=i}
-  });
-  if(ti<0||bd>11)return;
-  const x=T[ti];
-  const stepIndex=((Math.round(g.a)%N)+N)%N;
-  const existing=H[ti].find(h=>!gone(h)&&((Math.round(h.f*N)%N+N)%N)===stepIndex);
-  cellGesture={ti,stepIndex,existing,x0:e.clientX,y0:e.clientY,moved:false};
+  const hit=stepHitAt(e.clientX,e.clientY);
+  if(!hit)return;
+  const x=T[hit.ti];
+  const existing=H[hit.ti].find(h=>!gone(h)&&((Math.round(h.f*N)%N+N)%N)===hit.step);
+  cellGesture={ti:hit.ti,step:hit.step,existing,x0:e.clientX,y0:e.clientY,moved:false};
   try{$('c').setPointerCapture(e.pointerId)}catch(_){}
   e.preventDefault();
 });
 $('c').addEventListener('pointermove',e=>{
-  if(!cellGesture)return;
-  if(!cellGesture.moved&&Math.hypot(e.clientX-cellGesture.x0,e.clientY-cellGesture.y0)>9){
+  if(!cellGesture||!cellGesture.existing)return;
+  if(!cellGesture.moved&&Math.hypot(e.clientX-cellGesture.x0,e.clientY-cellGesture.y0)>12){
     cellGesture.moved=true;
-    if(cellGesture.existing)snap();
+    snap();
   }
-  if(!cellGesture.moved||!cellGesture.existing)return;
-  const g=geo(e);
-  const x=T[cellGesture.ti];
-  if(Math.abs(g.r-x.r)>13)return;
-  const target=((Math.round(g.a)%N)+N)%N;
-  if(H[cellGesture.ti].some(h=>h!==cellGesture.existing&&!gone(h)&&((Math.round(h.f*N)%N+N)%N)===target))return;
-  cellGesture.existing.f=target/N;
-  cellGesture.stepIndex=target;
+  if(!cellGesture.moved)return;
+  const hit=stepHitAt(e.clientX,e.clientY);
+  if(!hit||hit.ti!==cellGesture.ti)return;
+  const occupied=H[hit.ti].some(h=>h!==cellGesture.existing&&!gone(h)&&((Math.round(h.f*N)%N+N)%N)===hit.step);
+  if(occupied)return;
+  cellGesture.existing.f=hit.step/N;
+  cellGesture.step=hit.step;
   draw();
 });
 $('c').addEventListener('pointerup',e=>{
   if(!cellGesture)return;
-  const g=geo(e),x=T[cellGesture.ti];
   if(!cellGesture.moved){
-    // Tap directly on a displayed cell: one tap removes it or adds it.
-    if(cellGesture.existing){
+    const {ti,step,existing}=cellGesture;
+    const x=T[ti];
+    if(existing){
       snap();
-      const idx=H[cellGesture.ti].indexOf(cellGesture.existing);
-      if(idx>=0)H[cellGesture.ti].splice(idx,1);
+      const idx=H[ti].indexOf(existing);
+      if(idx>=0)H[ti].splice(idx,1);
     }else{
-      if(x.smp&&!x.buf){up=cellGesture.ti;$('fi').click();cellGesture=null;return}
+      if(x.smp&&!x.buf){up=ti;$('fi').click();cellGesture=null;return}
       snap();
-      H[cellGesture.ti].push({
-        f:cellGesture.stepIndex/N,v:VL[vl],o:opn&&cellGesture.ti===3?1:0,
-        r:RL[rli],c:CH[chi]
-      });
-      trig(cellGesture.ti,ac.currentTime,VL[vl],opn&&cellGesture.ti===3);
+      H[ti].push({f:step/N,v:VL[vl],o:opn&&ti===3?1:0,r:RL[rli],c:CH[chi]});
+      trig(ti,ac.currentTime,VL[vl],opn&&ti===3);
     }
   }
   cellGesture=null;
   draw();
 });
 $('c').addEventListener('pointercancel',()=>{cellGesture=null;draw()});
+
 
 // Bibliothèque de sons personnels : chaque piste peut choisir ou importer son propre son.
 const SAMPLE_TYPES=['kicks','snares','claps','hihats','percussion','rolls'];
