@@ -469,7 +469,7 @@ button.on {
 </style></head><body><main id="cabinet">
 <header class="brand"><img class="brand-poster-logo" src="./assets/brand-1973.png" alt="Celluloïd Circles 1973"></header>
 <svg id="c" viewBox="0 0 380 380" role="img" aria-label="Séquenceur circulaire"></svg><div id="mdesc"></div>
-<div id="ctl"><div class="transport-poster"><div class="transport-unit"><button id="pl" aria-label="Lecture"><img src="./assets/transport-play.png" alt=""></button><b>PLAY</b></div><div class="transport-unit"><button id="stopBtn" aria-label="Stop"><span class="stop-glyph"></span></button><b>STOP</b></div><div class="transport-unit"><button id="loopBtn" aria-label="Boucler le morceau" class="loop-active"><span class="loop-glyph">↻</span></button><b>LOOP</b></div><div class="transport-actions"><button id="un">Annuler</button><button id="cl">Effacer</button></div></div><div class="row legacy-tools"><button id="gh">Vélo 100%</button><button id="rl">Roll ×1</button><button id="ch">Chance 100%</button><button id="op">Ouvert</button><button id="ex">Export</button><div class="seg" id="sg"></div></div>
+<div id="ctl"><div class="transport-poster"><div class="transport-unit"><button id="pl" aria-label="Lecture"><img src="./assets/transport-play.png" alt=""></button><b id="playLabel">PLAY</b></div><div class="transport-actions"><button id="un">Annuler</button><button id="cl">Effacer</button></div></div><div class="row legacy-tools"><button id="gh">Vélo 100%</button><button id="rl">Roll ×1</button><button id="ch">Chance 100%</button><button id="op">Ouvert</button><button id="ex">Export</button><div class="seg" id="sg"></div></div>
 <div class="row"><label>Cadence <input id="bp" type="range" min="60" max="140" value="88"><b id="bv">88</b></label><label>Swing <input id="sw" type="range" min="0" max="100" value="0"></label><button id="bh">Trou noir</button><button id="cr">Crusher OFF</button><button id="sb">Modèles</button><button id="fx" class="on">Effets</button><button id="comicfx">Comic ON</button><button id="fz">Plein écran</button></div></div>
 <div class="wf" id="arranger"><div class="wh"><b>Patterns</b><span id="patstate">A</span></div><div class="row" id="patterns" style="margin-top:0"></div><div class="wh song-tools" style="margin:12px 0 4px"><button id="songadd">+ Ajouter</button><button id="songclear">Vider</button></div><div class="row" id="songline" style="margin-top:0"></div></div>
 <div class="row" id="chips"></div>
@@ -674,7 +674,7 @@ function chooseTrackSample(i,id){const x=T[i];if(id==='synth'||!id){x.sampleId='
 function ui(){const h=$('chips');h.innerHTML='';
 T.forEach((x,i)=>{const b=document.createElement('button'),w=document.createElement('div'),p=document.createElement('button');
 b.className='chip'+(i==sel&&!showM?' on':'');b.style.borderLeftColor=x.c;
-const icon=document.createElement('img');icon.className='track-icon';icon.src='./assets/instrument-'+['kick','snare','clap','hihat','percu','roll'][i]+'.png';icon.alt='';
+const icon=document.createElement('img');icon.className='track-icon';icon.src='./assets/instrument-'+['kick','snare','clap','hihat','percu','roll'][i]+'.svg';icon.alt='';
 const label=document.createElement('span');label.textContent=x.n+(x.mute?' ·M':'')+(x.solo?' ·S':'')+(x.buf?' ♪':'');b.append(icon,label);b.onclick=()=>{if(sel===i&&!showM&&x.buf)wfT=wfT===i?-1:i;sel=i;showM=false;arm=null;draw();ui()};
 w.className='pr';
 if(true){const pick=document.createElement('select');pick.className='sample-select';pick.dataset.track=i;pick.setAttribute('aria-label','Choisir un son '+x.n);pick.onchange=()=>chooseTrackSample(i,pick.value);w.append(b,pick);p.className='plus';p.textContent='+';p.title='Ajouter un son à la bibliothèque '+x.n;p.onclick=()=>{up=i;$('fi').click()};w.appendChild(p)}
@@ -695,12 +695,9 @@ function storePattern(){patterns[activePattern]=cloneHits();}
 function showPattern(i){storePattern();activePattern=i;if(!patterns[i])patterns[i]=Array.from({length:T.length},()=>[]);patterns[i].forEach((a,j)=>{H[j].length=0;(a||[]).forEach(h=>H[j].push({...h}))});arm=null;draw();ui();renderPatterns();save();}
 function renderPatterns(){const box=$('patterns');if(!box)return;box.innerHTML='';'ABCD'.split('').forEach((letter,i)=>{const b=document.createElement('button');b.textContent=letter;b.classList.toggle('on',i===activePattern);b.onclick=()=>showPattern(i);box.appendChild(b)});$('patstate').textContent='Pattern '+'ABCD'[activePattern];const line=$('songline');line.innerHTML='';song.forEach((n,i)=>{const b=document.createElement('button');b.textContent='ABCD'[n]+' ×';b.title='Retirer cette mesure';b.onclick=()=>{song.splice(i,1);renderPatterns();save()};line.appendChild(b)});if(!song.length){const t=document.createElement('span');t.textContent='Ajoute le pattern actif pour construire ton morceau.';t.style.color='var(--mut)';t.style.fontSize='12px';line.appendChild(t)}}
 $('songadd').onclick=()=>{storePattern();song.push(activePattern);renderPatterns();save()};$('songclear').onclick=()=>{song=[];renderPatterns();save()};
-$('pl').onclick=()=>{init();if(playing){playing=false;clearInterval(timer);$('pl').classList.remove('on');headA=0;H.forEach(a=>a.forEach(h=>{delete h.sw}));barN=0;storePattern();draw()}
-else{storePattern();playing=true;step=0;barN=0;if(song.length)showPattern(song[0]);next=ac.currentTime+.15;q=[];cur=null;timer=setInterval(sched,25);$('pl').textContent='Stop';$('pl').classList.add('on')}};
+$('pl').onclick=()=>{init();if(playing){playing=false;clearInterval(timer);$('pl').classList.remove('on');$('pl').querySelector('img').src='./assets/transport-play.png';$('pl').setAttribute('aria-label','Lecture');$('playLabel').textContent='PLAY';headA=0;H.forEach(a=>a.forEach(h=>{delete h.sw}));barN=0;storePattern();draw()}
+else{storePattern();playing=true;step=0;barN=0;if(song.length)showPattern(song[0]);next=ac.currentTime+.15;q=[];cur=null;timer=setInterval(sched,25);$('pl').querySelector('img').src='./assets/transport-stop.png';$('pl').setAttribute('aria-label','Stop');$('playLabel').textContent='STOP';$('pl').classList.add('on')}};
 
-let loopSong=true;
-$('stopBtn').onclick=()=>{if(playing){playing=false;clearInterval(timer);$('pl').classList.remove('on');headA=0;step=0;barN=0;q=[];cur=null;storePattern();draw()}};
-$('loopBtn').onclick=()=>{loopSong=!loopSong;$('loopBtn').classList.toggle('loop-active',loopSong);$('loopBtn').setAttribute('aria-pressed',String(loopSong))};
 $('gh').onclick=()=>{if(arm){const k=VL.findIndex(v=>Math.abs(v-arm.h.v)<.01);snap();arm.h.v=VL[(k+1)%4]}else vl=(vl+1)%4;draw()};
 $('cl').onclick=()=>{snap();H.forEach(a=>a.length=0);arm=null;draw()};
 $('bp').oninput=e=>{bpm=+e.target.value;$('bv').textContent=bpm;applyM();save()};
@@ -1277,4 +1274,82 @@ input[type=range]{accent-color:#ff7139!important}
 #chips .sample-select{background-image:none!important;text-shadow:1px 1px #073a3c!important}
 #chips .chip{border-color:#071a20!important}
 #chips .track-icon{filter:drop-shadow(1px 2px 0 #071a20)}
+</style>
+
+<style>
+
+/* Pattern keys: four evenly sized, tactile comic buttons */
+#patterns{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:8px!important;
+ width:100%!important;
+ align-items:stretch!important;
+}
+#patterns button{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:58px!important;
+ height:58px!important;
+ aspect-ratio:auto!important;
+ padding:0!important;
+ border:4px solid #071a20!important;
+ border-radius:17px 13px 18px 14px!important;
+ background:linear-gradient(145deg,#fff1d2 0%,#f1d49a 65%,#dfb66f 100%)!important;
+ color:#102b35!important;
+ box-shadow:0 4px 0 #020d11,inset 0 2px 0 #fff8df!important;
+ font:1000 29px/1 "Arial Black","Trebuchet MS",sans-serif!important;
+ text-shadow:1px 2px 0 #fff2d6!important;
+ transform:none!important;
+}
+#patterns button:nth-child(2),
+#patterns button:nth-child(3),
+#patterns button:nth-child(4){
+ background:linear-gradient(145deg,#26b9a7,#087b78)!important;
+ color:#fff2d6!important;
+ text-shadow:1px 2px #06464a!important;
+}
+#patterns button.on{
+ background:linear-gradient(145deg,#ff9a4e,#f45a2d 68%,#d94425)!important;
+ color:#fff2d6!important;
+ border-color:#071a20!important;
+ box-shadow:0 4px 0 #020d11,0 0 0 3px #ffd34e,inset 0 2px 0 #ffc27d!important;
+ filter:none!important;
+ transform:translateY(-1px)!important;
+}
+@media(max-width:390px){
+ #patterns{gap:5px!important}
+ #patterns button{height:51px!important;min-height:51px!important;font-size:25px!important;border-width:3px!important}
+}
+
+</style>
+
+<style>
+
+/* Uniform cream track plates; selection is indicated by a clean yellow rim */
+#chips .chip{
+ background:linear-gradient(145deg,#fff1d2 0%,#f1d49a 65%,#e6bd79 100%)!important;
+ border:3px solid #071a20!important;
+ border-radius:17px 13px 18px 14px!important;
+ box-shadow:3px 4px 0 #020d11,inset 0 2px 0 #fff8df!important;
+}
+#chips .chip.on{
+ background:linear-gradient(145deg,#fff1d2 0%,#f1d49a 65%,#e6bd79 100%)!important;
+ outline:3px solid #ffd34e!important;
+ outline-offset:1px!important;
+ filter:drop-shadow(0 0 4px #ffd34e)!important;
+}
+#chips .track-icon{
+ width:38px!important;height:34px!important;
+ object-fit:contain!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ filter:drop-shadow(1px 2px 0 #071a20)!important;
+}
+
 </style>
