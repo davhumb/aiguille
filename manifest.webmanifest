@@ -1,9 +1,5 @@
 {
-  "name": "Celluloïd Circles",
-  "short_name": "Celluloïd",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#102B35",
-  "theme_color": "#102B35",
-  "icons": [{"src":"./celluloid-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+  "name":"Celluloïd Circles","short_name":"Celluloïd","start_url":"./",
+  "display":"standalone","background_color":"#102B35","theme_color":"#102B35",
+  "icons":[{"src":"./celluloid-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
 }
