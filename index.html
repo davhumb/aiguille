@@ -467,11 +467,11 @@ button.on {
 #fx,#comicfx{display:none!important}
 
 </style></head><body><main id="cabinet">
-<header class="brand"><div class="brand-type"><div class="brand-kicker">THE BOOM BAP MACHINE</div><h1>Celluloïd <span>Circles</span></h1><div class="brand-sub">A HAND-DRAWN RHYTHM MACHINE · EST. 1974</div></div></header>
+<header class="brand"><div class="brand-type"><h1>Celluloïd <span>Circles</span></h1><div class="brand-sub">EST. 1973</div></div></header>
 <svg id="c" viewBox="0 0 380 380" role="img" aria-label="Séquenceur circulaire"></svg><div id="mdesc"></div>
 <div id="ctl"><div class="row"><button id="pl">Lecture</button><button id="gh">Vélo 100%</button><button id="rl">Roll ×1</button><button id="ch">Chance 100%</button><button id="op">Ouvert</button><button id="un">Annuler</button><button id="cl">Effacer</button><button id="ex">Export</button><div class="seg" id="sg"></div></div>
 <div class="row"><label>Cadence <input id="bp" type="range" min="60" max="140" value="88"><b id="bv">88</b></label><label>Swing <input id="sw" type="range" min="0" max="100" value="0"></label><button id="bh">Trou noir</button><button id="cr">Crusher OFF</button><button id="sb">Modèles</button><button id="fx" class="on">Effets</button><button id="comicfx">Comic ON</button><button id="fz">Plein écran</button></div></div>
-<div class="wf" id="arranger"><div class="wh"><b>Patterns</b><span id="patstate">A</span></div><div class="row" id="patterns" style="margin-top:0"></div><div class="wh" style="margin:12px 0 4px"><b>Song · 1 case = 1 mesure</b><button id="songadd">+ Ajouter</button><button id="songclear">Vider</button></div><div class="row" id="songline" style="margin-top:0"></div></div>
+<div class="wf" id="arranger"><div class="wh"><b>Patterns</b><span id="patstate">A</span></div><div class="row" id="patterns" style="margin-top:0"></div><div class="wh song-tools" style="margin:12px 0 4px"><button id="songadd">+ Ajouter</button><button id="songclear">Vider</button></div><div class="row" id="songline" style="margin-top:0"></div></div>
 <div class="row" id="chips"></div>
 <div class="wf" id="wf" hidden><div class="wh"><b id="wt"></b><button id="wl">Écouter</button><button id="wx">Fermer</button></div><canvas id="wc" width="360" height="96"></canvas></div>
 <div class="wf" id="sv" hidden><div class="wh"><b>Modèles et sauvegardes</b><button id="sx">Fermer</button></div><div class="wh" style="margin:0 0 8px"><b>Modèles</b><button id="mb" hidden>Retour avant modèle</button></div><div class="sl" id="ml"></div><div class="wh" style="margin:14px 0 8px"><b>À la…</b></div><div class="sl" id="al"></div><div class="wh" style="margin:14px 0 8px"><b>Emplacements</b><button id="sm">Mode : sauver</button></div><div class="sl" id="sl"></div><div class="wh" style="margin:8px 0 0"><button id="se">Exporter .json</button><button id="si">Importer</button></div><input id="sf" type="file" accept=".json,application/json" hidden></div>
@@ -1035,6 +1035,86 @@ load();if(!patterns[activePattern])storePattern();draw();ui();renderPatterns();r
 @media(min-width:430px){
  #kn{gap:22px 12px!important;padding:20px 14px!important}
  #kn .knob{width:94px!important;height:94px!important}
+}
+
+</style>
+
+<style>
+
+/* 1973 FACEPLATE — remove the unwanted blocks behind the logo and patterns */
+.brand,.brand-type{background:transparent!important;border:0!important;box-shadow:none!important}
+.brand{min-height:64px!important;margin-bottom:8px!important}
+.brand-kicker{display:none!important}
+h1{
+  display:block!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:2px 0 3px!important;
+  text-align:center!important;
+  text-shadow:2px 2px 0 #071a20,3px 3px 0 #f45b2a!important;
+}
+h1 span{text-shadow:2px 2px 0 #071a20,3px 3px 0 #20c9b0!important}
+.brand-sub{display:block!important;text-align:center!important;margin-top:3px!important;letter-spacing:.2em!important}
+#arranger.wf{
+  background:transparent!important;
+  border:0!important;
+  border-top:2px dashed #f8e6bd70!important;
+  border-bottom:2px dashed #f8e6bd70!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:10px 2px 12px!important;
+  margin-top:12px!important;
+}
+#arranger .wh:first-child{padding:0 4px}
+#arranger .wh:first-child b{color:#fff2d6!important;font-size:13px!important;letter-spacing:.2em!important}
+#arranger #patstate{color:#ffd34e!important}
+#arranger .song-tools{justify-content:flex-end!important;margin-top:10px!important}
+#arranger .song-tools:before{content:"SONG";margin-right:auto;align-self:center;color:#fff2d6;font:1000 12px/1 "Arial Black","Trebuchet MS",sans-serif;letter-spacing:.16em;text-shadow:1px 2px #071a20}
+
+/* Track selector row: cream instrument plate + teal sample selector + orange add key */
+#chips{gap:9px!important;align-items:stretch!important}
+#chips .pr{gap:0!important;min-width:0!important;filter:drop-shadow(3px 4px 0 #071a20)}
+#chips .chip{
+  flex:1 1 36%!important;min-width:0!important;
+  min-height:48px!important;padding:8px 8px 8px 12px!important;
+  border:0!important;border-radius:0!important;
+  background:url('./assets/button-cream.png') center/100% 100% no-repeat!important;
+  color:#102b35!important;
+  box-shadow:none!important;
+  font:1000 12px/1.1 "Arial Black","Trebuchet MS",sans-serif!important;
+  text-align:left!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#chips .chip.on{
+  background-image:url('./assets/button-yellow.png')!important;
+  color:#102b35!important;
+}
+#chips .sample-select{
+  flex:1 1 34%!important;min-width:0!important;max-width:none!important;
+  min-height:48px!important;padding:7px 22px 7px 9px!important;
+  border:0!important;border-radius:0!important;
+  appearance:none!important;-webkit-appearance:none!important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23fff2d6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 7px center/13px 13px no-repeat,
+    url('./assets/button-teal.png') center/100% 100% no-repeat!important;
+  color:#fff2d6!important;
+  font:900 11px/1.1 "Arial Black","Trebuchet MS",sans-serif!important;
+  box-shadow:none!important;
+}
+#chips .plus{
+  flex:0 0 48px!important;width:48px!important;min-width:48px!important;
+  min-height:48px!important;padding:4px!important;
+  border:0!important;border-radius:0!important;
+  background:url('./assets/button-orange.png') center/100% 100% no-repeat!important;
+  color:#fff2d6!important;font:1000 22px/1 "Arial Black","Trebuchet MS",sans-serif!important;
+  box-shadow:none!important;
+}
+#chips .chip:before,#chips .plus:before{display:none!important}
+@media(max-width:370px){
+  #chips .chip{font-size:10px!important;padding-left:9px!important}
+  #chips .sample-select{font-size:10px!important}
+  #chips .plus{flex-basis:42px!important;width:42px!important;min-width:42px!important}
 }
 
 </style>
