@@ -389,6 +389,24 @@ button.on {
 .knob:active {filter:brightness(1.12);}
 @media(max-width:350px){.kn{gap:15px 3px;padding:14px 5px}.knob{width:70px;height:70px}.knob i{transform-origin:50% calc(100% + 21px)}}
 
+
+/* Illustrated rotary sprite: the generated PNG is the actual control artwork. */
+#kn .knob{
+  width:clamp(78px,22vw,104px)!important;
+  height:clamp(78px,22vw,104px)!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:url('./assets/knob-sprite.png') center / 100% 100% no-repeat!important;
+  box-shadow:none!important;
+  transform-origin:50% 50%!important;
+  transition:transform .12s ease-out,filter .12s ease-out!important;
+  overflow:visible!important;
+}
+#kn .knob::before,#kn .knob::after{content:none!important;display:none!important}
+#kn .knob i{display:none!important}
+#kn .knob:active{filter:brightness(1.12) saturate(1.08)!important}
+@media(min-width:430px){#kn .knob{width:104px!important;height:104px!important}}
+
 </style></head><body><main id="cabinet">
 <header class="brand"><div class="brand-type"><div class="brand-kicker">THE BOOM BAP MACHINE</div><h1>Celluloïd <span>Circles</span></h1><div class="brand-sub">A HAND-DRAWN RHYTHM MACHINE · EST. 1974</div></div></header>
 <svg id="c" viewBox="0 0 380 380" role="img" aria-label="Séquenceur circulaire"></svg><div id="mdesc"></div>
@@ -607,7 +625,7 @@ const x=showM?M:T[sel],kn=$('kn');$('kt').textContent=x.n;$('kt').style.color=x.
 x.l.forEach((l,j)=>{if(x.smp&&j==2)return;const w=document.createElement('div'),k=document.createElement('div'),i=document.createElement('i'),lb=document.createElement('span'),read=document.createElement('b');
 w.className='kw';lb.className='dial-label';lb.textContent=l.toUpperCase();k.className='knob';k.style.setProperty('--c',x.c);k.appendChild(i);read.className='dial-readout';w.append(lb,k,read);kn.appendChild(w);
 const valueText=()=>{const v=x.p[j];if(x===M&&l==='Bits')return (4+Math.round(v*12))+' bit';if(x===M&&l==='Downsample')return (1+Math.round(v*48))+'x';if(x===M&&l==='Mix')return Math.round(v*100)+' %';return Math.round(v*100)+' %'};
-const set=()=>{i.style.transform='rotate('+(-135+x.p[j]*270)+'deg)';k.style.setProperty('--v',x.p[j]*100);read.textContent=valueText();k.setAttribute('aria-label',l+' '+valueText());if(x===M)applyM();save()};set();let y0,v0;
+const set=()=>{k.style.transform='rotate('+(-170+x.p[j]*270)+'deg)';k.style.setProperty('--v',x.p[j]*100);read.textContent=valueText();k.setAttribute('aria-label',l+' '+valueText());if(x===M)applyM();save()};set();let y0,v0;
 k.onpointerdown=e=>{init();k.setPointerCapture(e.pointerId);y0=e.clientY;v0=x.p[j];e.preventDefault()};
 k.onpointermove=e=>{if(y0==null)return;x.p[j]=Math.max(0,Math.min(1,v0+(y0-e.clientY)/140));set()};
 k.onpointerup=()=>{if(y0==null)return;y0=null;if(!playing&&x!==M)trig(sel,ac.currentTime,1)};k.onpointercancel=()=>{y0=null}})}
