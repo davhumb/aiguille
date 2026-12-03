@@ -469,7 +469,7 @@ button.on {
 </style></head><body><main id="cabinet">
 <header class="brand"><img class="brand-poster-logo" src="./assets/brand-1973.png" alt="Celluloïd Circles 1973"></header>
 <svg id="c" viewBox="0 0 380 380" role="img" aria-label="Séquenceur circulaire"></svg><div id="mdesc"></div>
-<div id="ctl"><div class="transport-poster"><div class="transport-unit"><button id="pl" aria-label="Lecture"><img src="./assets/transport-play.png" alt=""></button><b id="playLabel">PLAY</b></div><div class="transport-actions"><button id="un">Annuler</button><button id="cl">Effacer</button></div></div><div class="row legacy-tools"><button id="gh">Vélo 100%</button><button id="rl">Roll ×1</button><button id="ch">Chance 100%</button><button id="op">Ouvert</button><button id="ex">Export</button><div class="seg" id="sg"></div></div>
+<div id="ctl"><div class="transport-poster"><div class="transport-unit"><button id="pl" aria-label="Lecture"><span class="play-symbol" aria-hidden="true"></span></button></div><div class="transport-actions"><button id="un">Annuler</button><button id="cl">Effacer</button></div></div><div class="row legacy-tools"><button id="gh">Vélo 100%</button><button id="rl">Roll ×1</button><button id="ch">Chance 100%</button><button id="op">Ouvert</button><button id="ex">Export</button><div class="seg" id="sg"></div></div>
 <div class="row"><label>Cadence <input id="bp" type="range" min="60" max="140" value="88"><b id="bv">88</b></label><label>Swing <input id="sw" type="range" min="0" max="100" value="0"></label><button id="bh">Trou noir</button><button id="cr">Crusher OFF</button><button id="sb">Modèles</button><button id="fx" class="on">Effets</button><button id="comicfx">Comic ON</button><button id="fz">Plein écran</button></div></div>
 <div class="wf" id="arranger"><div class="wh"><b>Patterns</b><span id="patstate">A</span></div><div class="row" id="patterns" style="margin-top:0"></div><div class="wh song-tools" style="margin:12px 0 4px"><button id="songadd">+ Ajouter</button><button id="songclear">Vider</button></div><div class="row" id="songline" style="margin-top:0"></div></div>
 <div class="row" id="chips"></div>
@@ -674,7 +674,7 @@ function chooseTrackSample(i,id){const x=T[i];if(id==='synth'||!id){x.sampleId='
 function ui(){const h=$('chips');h.innerHTML='';
 T.forEach((x,i)=>{const b=document.createElement('button'),w=document.createElement('div'),p=document.createElement('button');
 b.className='chip'+(i==sel&&!showM?' on':'');b.style.borderLeftColor=x.c;
-const icon=document.createElement('img');icon.className='track-icon';icon.src='./assets/instrument-'+['kick','snare','clap','hihat','percu','roll'][i]+'.svg';icon.alt='';
+const icon=document.createElement('img');icon.className='track-icon';icon.src='./assets/instrument-'+['kick','snare','clap','hihat','percu','roll'][i]+'.png';icon.alt='';
 const label=document.createElement('span');label.textContent=x.n+(x.mute?' ·M':'')+(x.solo?' ·S':'')+(x.buf?' ♪':'');b.append(icon,label);b.onclick=()=>{if(sel===i&&!showM&&x.buf)wfT=wfT===i?-1:i;sel=i;showM=false;arm=null;draw();ui()};
 w.className='pr';
 if(true){const pick=document.createElement('select');pick.className='sample-select';pick.dataset.track=i;pick.setAttribute('aria-label','Choisir un son '+x.n);pick.onchange=()=>chooseTrackSample(i,pick.value);w.append(b,pick);p.className='plus';p.textContent='+';p.title='Ajouter un son à la bibliothèque '+x.n;p.onclick=()=>{up=i;$('fi').click()};w.appendChild(p)}
@@ -695,13 +695,26 @@ function storePattern(){patterns[activePattern]=cloneHits();}
 function showPattern(i){storePattern();activePattern=i;if(!patterns[i])patterns[i]=Array.from({length:T.length},()=>[]);patterns[i].forEach((a,j)=>{H[j].length=0;(a||[]).forEach(h=>H[j].push({...h}))});arm=null;draw();ui();renderPatterns();save();}
 function renderPatterns(){const box=$('patterns');if(!box)return;box.innerHTML='';'ABCD'.split('').forEach((letter,i)=>{const b=document.createElement('button');b.textContent=letter;b.classList.toggle('on',i===activePattern);b.onclick=()=>showPattern(i);box.appendChild(b)});$('patstate').textContent='Pattern '+'ABCD'[activePattern];const line=$('songline');line.innerHTML='';song.forEach((n,i)=>{const b=document.createElement('button');b.textContent='ABCD'[n]+' ×';b.title='Retirer cette mesure';b.onclick=()=>{song.splice(i,1);renderPatterns();save()};line.appendChild(b)});if(!song.length){const t=document.createElement('span');t.textContent='Ajoute le pattern actif pour construire ton morceau.';t.style.color='var(--mut)';t.style.fontSize='12px';line.appendChild(t)}}
 $('songadd').onclick=()=>{storePattern();song.push(activePattern);renderPatterns();save()};$('songclear').onclick=()=>{song=[];renderPatterns();save()};
-$('pl').onclick=()=>{init();if(playing){playing=false;clearInterval(timer);$('pl').classList.remove('on');$('pl').querySelector('img').src='./assets/transport-play.png';$('pl').setAttribute('aria-label','Lecture');$('playLabel').textContent='PLAY';headA=0;H.forEach(a=>a.forEach(h=>{delete h.sw}));barN=0;storePattern();draw()}
-else{storePattern();playing=true;step=0;barN=0;if(song.length)showPattern(song[0]);next=ac.currentTime+.15;q=[];cur=null;timer=setInterval(sched,25);$('pl').querySelector('img').src='./assets/transport-stop.png';$('pl').setAttribute('aria-label','Stop');$('playLabel').textContent='STOP';$('pl').classList.add('on')}};
+$('pl').onclick=()=>{init();if(playing){playing=false;clearInterval(timer);$('pl').classList.remove('on');$('pl').querySelector('img').src='./assets/transport-play.png';$('pl').setAttribute('aria-label','Lecture');headA=0;H.forEach(a=>a.forEach(h=>{delete h.sw}));barN=0;storePattern();draw()}
+else{storePattern();playing=true;step=0;barN=0;if(song.length)showPattern(song[0]);next=ac.currentTime+.15;q=[];cur=null;timer=setInterval(sched,25);$('pl').querySelector('img').src='./assets/transport-stop.png';$('pl').setAttribute('aria-label','Stop');$('pl').classList.add('on')}};
 
 $('gh').onclick=()=>{if(arm){const k=VL.findIndex(v=>Math.abs(v-arm.h.v)<.01);snap();arm.h.v=VL[(k+1)%4]}else vl=(vl+1)%4;draw()};
 $('cl').onclick=()=>{snap();H.forEach(a=>a.length=0);arm=null;draw()};
 $('bp').oninput=e=>{bpm=+e.target.value;$('bv').textContent=bpm;applyM();save()};
 $('sw').oninput=e=>{swing=e.target.value/100;save()};
+
+function paintRange(el){
+ if(!el)return;
+ const min=Number(el.min||0),max=Number(el.max||100),val=Number(el.value||0);
+ const pct=max>min?((val-min)/(max-min))*100:0;
+ el.style.setProperty('--fill',pct.toFixed(2)+'%');
+}
+['bp','sw'].forEach(id=>{
+ const el=$(id);if(!el)return;
+ paintRange(el);
+ el.addEventListener('input',()=>paintRange(el));
+});
+
 [8,12,16].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.className=n==N?'on':'';
 b.onclick=()=>{N=n;step=0;q=[];cur=null;arm=null;[...$('sg').children].forEach(c=>c.classList.toggle('on',c==b));draw()};$('sg').appendChild(b)});
 $('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;init();try{const ab=await f.arrayBuffer(),b=await ac.decodeAudioData(ab.slice(0)),x=T[up];
@@ -1351,5 +1364,28 @@ input[type=range]{accent-color:#ff7139!important}
  box-shadow:none!important;
  filter:drop-shadow(1px 2px 0 #071a20)!important;
 }
+
+</style>
+
+<style>
+
+/* 1973 polish */
+.transport-poster{display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;gap:12px!important;align-items:center!important;margin:8px 0 14px!important;padding:5px 4px!important}
+.transport-unit{display:flex!important;align-items:center!important;justify-content:center!important}
+.transport-unit>button#pl{width:88px!important;height:88px!important;border:5px solid #071a20!important;border-radius:50%!important;padding:0!important;position:relative!important;display:grid!important;place-items:center!important;background:radial-gradient(circle at 34% 26%,#ffe8a6 0 8%,#ffb34d 28%,#ff7139 68%,#d94728 100%)!important;box-shadow:0 4px 0 #020d11,0 0 0 3px #ffd34e,inset 0 3px 0 #fff0bd,inset 0 -5px 0 #a83321!important}
+#pl:before{content:"";position:absolute;inset:7px;border:3px solid #111f20;border-radius:50%;box-shadow:inset 0 0 0 2px #ffc75d}
+#pl .play-symbol{position:relative;z-index:1;width:0;height:0;border-top:19px solid transparent;border-bottom:19px solid transparent;border-left:29px solid #102b35;margin-left:7px;filter:drop-shadow(2px 2px 0 #fff0bd)}
+#pl.on .play-symbol{width:27px;height:27px;margin:0;border:0;border-radius:4px;background:#102b35;box-shadow:2px 2px 0 #fff0bd}
+.transport-unit>b{display:none!important}.transport-unit>button img{display:none!important}
+.transport-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:center!important}
+.transport-actions button,.transport-actions #cl{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:48px!important;padding:8px 10px!important;border:4px solid #071a20!important;border-radius:14px 11px 15px 12px!important;background:linear-gradient(145deg,#fff1d2,#edcb8c)!important;color:#102b35!important;box-shadow:0 4px 0 #020d11,inset 0 2px 0 #fff9e4!important;font:1000 clamp(11px,3vw,14px)/1 "Arial Black","Trebuchet MS",sans-serif!important;text-shadow:1px 1px 0 #fff8df!important}
+.transport-actions button:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #020d11!important}
+#ctl label input[type=range]{--fill:0%;background:linear-gradient(to right,#ff7139 0%,#ff7139 var(--fill),#1b3035 var(--fill),#1b3035 100%)!important}
+#ctl label input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:20px;background:transparent}
+#ctl label input[type=range]::-moz-range-track{height:12px;border-radius:20px;background:transparent}
+#ctl label input[type=range]::-moz-range-progress{height:12px;border-radius:20px;background:#ff7139}
+#ctl label input[type=range]::-webkit-slider-thumb{margin-top:-5px}
+#chips .track-icon{width:42px!important;height:36px!important;flex:none!important;object-fit:contain!important;filter:none!important}
+@media(max-width:390px){.transport-poster{grid-template-columns:86px minmax(0,1fr)!important;gap:9px!important}.transport-unit>button#pl{width:76px!important;height:76px!important}.transport-actions{gap:7px!important}.transport-actions button{min-height:43px!important;padding:6px 5px!important}#chips .track-icon{width:36px!important;height:32px!important}}
 
 </style>
