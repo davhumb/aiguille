@@ -679,9 +679,8 @@ async function initSoundLibrary(){
 function chooseTrackSample(i,id){const x=T[i];if(id==='synth'||!id){x.sampleId='synth';x.buf=null;x.raw=null;x.name='';x.ng=1;if(wfT===i)wfT=-1}else{const item=sampleLibrary[SAMPLE_TYPES[i]].find(v=>v.id===id);if(!item)return;x.sampleId=id;x.buf=item.buffer;x.raw=item.raw;x.name=item.name;x.ng=norm(item.buffer);x.a=0;x.b=1;wfT=i}sel=i;showM=false;draw();ui();save()}
 function ui(){const h=$('chips');h.innerHTML='';
 T.forEach((x,i)=>{const b=document.createElement('button'),w=document.createElement('div'),p=document.createElement('button');
-b.className='chip'+(i==sel&&!showM?' on':'');b.style.borderLeftColor=x.c;
-const icon=document.createElement('img');icon.className='track-icon';icon.src='./assets/instrument-'+['kick','snare','clap','hihat','percu','roll'][i]+'.png';icon.alt='';
-const label=document.createElement('span');label.textContent=x.n+(x.mute?' ·M':'')+(x.solo?' ·S':'')+(x.buf?' ♪':'');b.append(icon,label);b.onclick=()=>{if(sel===i&&!showM&&x.buf)wfT=wfT===i?-1:i;sel=i;showM=false;arm=null;draw();ui()};
+b.className='chip'+(i==sel&&!showM?' on':'');b.style.setProperty('--track-color',x.c);b.title=x.n;b.setAttribute('aria-label',x.n+(x.mute?' muet':'')+(x.solo?' solo':'')+(x.buf?' son chargé':''));
+const icon=document.createElement('img');icon.className='track-icon';icon.src='./assets/instrument-'+['kick','snare','clap','hihat','percu','roll'][i]+'.png';icon.alt='';b.append(icon);b.onclick=()=>{if(sel===i&&!showM&&x.buf)wfT=wfT===i?-1:i;sel=i;showM=false;arm=null;draw();ui()};
 w.className='pr';
 if(true){const pick=document.createElement('select');pick.className='sample-select';pick.dataset.track=i;pick.setAttribute('aria-label','Choisir un son '+x.n);pick.onchange=()=>chooseTrackSample(i,pick.value);w.append(b,pick);p.className='plus';p.textContent='+';p.title='Ajouter un son à la bibliothèque '+x.n;p.onclick=()=>{up=i;$('fi').click()};w.appendChild(p)}
 else{p.className='plus';p.textContent=x.buf?'×':'+';p.title=x.buf?'Retirer le sample':'Charger un sample';p.onclick=()=>{if(x.buf){x.buf=null;if(wfT===i)wfT=-1;draw();ui()}else{up=i;$('fi').click()}};w.append(b,p)}h.appendChild(w)});
@@ -1432,6 +1431,36 @@ input[type=range]{accent-color:#ff7139!important}
  #c{filter:drop-shadow(0 5px 0 #06171b)}
  #c .tile{stroke-width:2.1!important}
  #c .d{stroke-width:2.8!important}
+}
+
+
+/* Instrument selectors: same color identity as each sequencer ring; icon replaces text */
+#chips .chip{
+  background:var(--track-color)!important;
+  background-image:none!important;
+  color:#071a20!important;
+  justify-content:center!important;
+  align-items:center!important;
+  padding:5px!important;
+  border:3px solid #071a20!important;
+  border-radius:14px 10px 15px 11px!important;
+  box-shadow:3px 4px 0 #020d11,inset 0 2px 0 #ffffff66!important;
+}
+#chips .chip.on{
+  background:var(--track-color)!important;
+  background-image:none!important;
+  outline:3px solid #fff2d6!important;
+  outline-offset:1px!important;
+  filter:drop-shadow(0 0 4px var(--track-color))!important;
+}
+#chips .chip .track-icon{
+  width:42px!important;height:36px!important;
+  object-fit:contain!important;
+  filter:drop-shadow(1px 2px 0 #071a20)!important;
+}
+@media(max-width:390px){
+  #chips .chip{padding:4px!important}
+  #chips .chip .track-icon{width:36px!important;height:32px!important}
 }
 
 </style>
