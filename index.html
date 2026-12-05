@@ -857,6 +857,42 @@ $('ch').onclick=()=>{if(arm){snap();const k=CH.findIndex(v=>Math.abs(v-(arm.h.c=
 const BASE={M:M.p.slice(),T:T.map(x=>x.p.slice())};let prevS=null;
 const hit=(s,v,x)=>Object.assign({f:s/16,v:v==null?1:v},x||{});
 function blank(){return{N:16,fx:true,bh:false,swing:0,bpm:90,M:BASE.M.slice(),T:BASE.T.map(p=>({p:p.slice(),mute:false,solo:false})),H:[[],[],[],[],[],[]]}}
+
+/* MF DOOM: quatre états d'une même boucle, avec transitions préparées.
+   Les variations restent dans les pistes existantes : aucun sample n'est imposé. */
+function buildMFDOOM(){
+ const s=blank(); s.bpm=88; s.swing=.28; s.M[6]=.12;
+ s.M[1]=.88; s.M[2]=.08; s.M[3]=.06; s.M[4]=.12; s.M[5]=.08;
+ const h=(step,v=1,extra={})=>hit(step,v,extra);
+ const A=[[],[],[],[],[],[]];
+ A[0]=[h(0,.95),h(7,.68),h(10,.88),h(14,.22)];
+ A[1]=[h(4,1),h(12,.96)];
+ A[3]=[h(0,.46),h(2,.31),h(4,.43),h(6,.3),h(8,.46),h(10,.31),h(12,.42),h(14,.29)];
+ // B : loop flip, kick décalé, hats interrompus, petite réponse en fin de phrase.
+ const B=[[],[],[],[],[],[]];
+ B[0]=[h(0,.95),h(5.5,.42),h(7,.68),h(10,.88),h(14,.2)];
+ B[1]=[h(4,1),h(12,.96),h(15.25,.25)];
+ B[3]=[h(0,.44),h(2,.29),h(4,.4),h(6,.27),h(8,.43),h(11,.25),h(12,.4),h(14,.28)];
+ // C : interruption, trou de batterie au milieu puis reprise du motif.
+ const C=[[],[],[],[],[],[]];
+ C[0]=[h(0,.95),h(7,.62),h(10,.88)];
+ C[1]=[h(4,1),h(12,.96)];
+ C[3]=[h(0,.44),h(2,.3),h(4,.4),h(6,.27),h(8,.43),h(12,.4),h(14,.28)];
+ // D : collage et micro-fill, sans mitraillette ni remplissage permanent.
+ const D=[[],[],[],[],[],[]];
+ D[0]=[h(0,.95),h(3.5,.3),h(7,.65),h(10,.88),h(13.5,.26)];
+ D[1]=[h(4,1),h(12,.96),h(14.5,.22),h(15.25,.18)];
+ D[2]=[h(11.5,.2)];
+ D[3]=[h(0,.43),h(2,.29),h(4,.4),h(6,.27),h(8,.43),h(10,.3),h(12,.4),h(13.5,.23),h(14,.28),h(15,.2)];
+ // Transitions : A->B relance légère, B->C coupure, C->D reprise, D->A ponctuation.
+ // Elles sont contenues dans la dernière partie de chaque pattern et restent éditables.
+ const pats=[A,B,C,D];
+ s.patterns=pats.map(p=>p.map(a=>a.map(x=>({...x}))));
+ s.H=pats[0].map(a=>a.map(x=>({...x})));
+ s.song=[0,1,2,3]; s.activePattern=0;
+ return s;
+}
+
 const BB=()=>{const s=blank(),t=s.T;s.bpm=90;s.swing=.35;t[0].p[0]=.35;t[0].p[1]=.55;t[3].p[3]=.55;s.M[6]=.12;
 s.H[0]=[hit(0),hit(7),hit(10),hit(13,.2)];s.H[1]=[hit(4),hit(12),hit(15,.2)];s.H[3]=[0,2,4,6,8,10,12,14].map(k=>hit(k,k%4?.7:1,k===14?{o:1}:null));return s};
 const LF=()=>{const s=blank(),t=s.T;s.bpm=82;s.swing=.4;
@@ -899,7 +935,7 @@ const S=[
 {n:'Large Professor',d:'Drums chauds et un peu sales, squelette clair',b:93,s:.4,hu:.2,r:[],k:'0 3 10 11~.5',sn:'4 12 13.5~.3',c:'',h:h8(.75,.5,14),p:[1,8,.25,0,8,.15],m:[1,.88]},
 {n:'Madlib',d:'Timing flottant, lo-fi, snare qui traîne',b:88,s:.5,hu:.4,r:[.42,.7,.6,.35],k:'0 5~.8 7.5~.5 10~.9',sn:'4~.9 12 13.5~.25',c:'',h:'0~.5 3~.4 6~.5 9~.4 12~.5 14~.35',p:[1,8,.45,0,8,.3,3,8,.35],m:[1,.75,2,.5]},
 {n:'Marley Marl',d:'Drums durs et directs, très francs',b:94,s:.3,hu:.1,r:[],k:'0 3 10 11~.6',sn:'4 12 14.5~.4',c:'',h:h8(.85,.65),p:[0,2,.7,0,3,1,1,2,.8,1,8,.2,0,8,.15],m:[3,.05]},
-{n:'MF DOOM',d:'Boom bap bancal et poussiéreux, hats hésitants, micro-accents et kicks fantômes',b:86,s:.58,hu:.32,r:[.44,.68,.5,.38],k:'0 3.5~.82 10 11.5~.38',g:'2.5~.24 7.5~.22 9.5~.28 15~.18',sn:'4 12 15.5~.22',c:'',h:'0~.52 2~.32c70 4~.48 6~.30c65 8~.5 10~.31c70 12~.46 14~.28c65',p:[0,1,.62,0,3,.78,0,4,.43,0,5,.018,0,6,.12,0,8,.16,0,9,.12,1,1,.52,1,3,.72,1,5,.035,1,6,.08,3,1,.18,3,3,.52,3,5,.025],m:[1,.76,2,.12,3,.08,4,.22,5,.12]},
+{n:'MF DOOM',d:'Boucle simple, breaks découpés, silences malicieux et transitions en collage',b:88,s:.28,hu:.12,r:[.49,.53,.5,.46],k:'0 7 10',g:'3.5~.16 11.5~.14',sn:'4 12',c:'',h:'0~.42 2~.28 4~.4 6~.27 8~.42 10~.28 12~.4 14~.27',p:[0,0,.32,0,1,.55,1,8,.12,3,3,.3],m:[1,.88,2,.08,3,.06,4,.12,5,.08]},
 {n:'Nujabes',d:'Hip-hop jazzy et doux, reverb et delay discrets',b:88,s:.5,hu:.2,r:[.46,.54,.5,.44],k:'0 7~.9 10',sn:'4 12',c:'',h:'2~.5 6~.5 10~.5 14~.5',p:[1,1,.4,1,5,.3],m:[1,.85,2,.65,4,.2]},
 {n:'Oh No',d:'Psychédélique, hi-hat à contretemps, delay long',b:90,s:.4,hu:.35,r:[],k:'0 5~.8 10',sn:'4 12',c:'',h:'3~.4 7~.4 11~.4 15~.4',p:[1,8,.3,0,8,.2],m:[4,.35,5,.5,1,.8]},
 {n:'Pete Rock',d:'Swing chaleureux, kicks souples, ghost discret',b:92,s:.5,hu:.2,r:[.46,.58,.5,.44],k:'0 7 10 13~.3',g:'5.5~.22 9.5~.2 15~.16',sn:'4 12',c:'',h:h8(.75,.55,14),p:[0,0,.3,0,1,.6,1,1,.35,1,5,.15,3,3,.5,1,8,.1],m:[1,.9,2,.6]},
@@ -960,7 +996,7 @@ window.__ALA={S,build,vary};
 const _as=applyState;applyState=function(s){const d=$('mdesc');if(d)d.textContent='';return _as(s)};
 const g=$('al');
 if(g){const wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:12px;color:var(--mut)';wrap.innerHTML='<label for="alv">Variation</label><select id="alv" style="flex:1;min-width:0;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:8px;font:inherit"><option value="fidèle">Fidèle</option><option value="libre">Libre</option><option value="mutant">Mutant</option></select>';
-g.parentNode.insertBefore(wrap,g);S.forEach(m=>{const b=document.createElement('button');b.textContent=m.n;b.onclick=()=>{prevS=state();const mode=$('alv').value;applyState(vary(build(m),mode));$('mdesc').textContent=m.n+' · '+m.d+' · '+mode;$('mb').hidden=false;$('sv').hidden=true};g.appendChild(b)})}
+g.parentNode.insertBefore(wrap,g);S.forEach(m=>{const b=document.createElement('button');b.textContent=m.n;b.onclick=()=>{prevS=state();const mode=$('alv').value;const preset=(m.n==='MF DOOM'?buildMFDOOM():vary(build(m),mode));applyState(preset);$('mdesc').textContent=m.n+' · '+m.d+(m.n==='MF DOOM'?' · 4 patterns arrangés A→B→C→D':' · '+mode);$('mb').hidden=false;$('sv').hidden=true};g.appendChild(b)})}
 })();
 
 /* Bibliothèque personnelle : les sons chargés sur les pistes restent dans le navigateur (IndexedDB). */
