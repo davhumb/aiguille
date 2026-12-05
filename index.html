@@ -571,6 +571,17 @@ el('circle',{cx:190,cy:190,r:184,fill:'#071a20',stroke:'#071a20','stroke-width':
 el('circle',{cx:190,cy:190,r:180,fill:'#16444d',stroke:'#ffd34e','stroke-width':4});
 el('circle',{cx:190,cy:190,r:176,fill:'none',stroke:'#fff2d6','stroke-width':1.2,'stroke-opacity':.38});
 
+// Six radial bulb gradients: the centre of each selected plastic key is brightest.
+const bulbDefs=el('defs',{},null);
+const bulbColors=['#FF7139','#20C9B0','#FFD34E','#A7E6D7','#F5B942','#FF9466'];
+bulbColors.forEach((col,i)=>{
+ const grad=el('radialGradient',{id:'bulbCell'+i,cx:'50%',cy:'46%',r:'72%'},null,bulbDefs);
+ el('stop',{offset:'0%','stop-color':'#fffbe8','stop-opacity':'.98'},null,grad);
+ el('stop',{offset:'19%','stop-color':col,'stop-opacity':'1'},null,grad);
+ el('stop',{offset:'68%','stop-color':col,'stop-opacity':'.98'},null,grad);
+ el('stop',{offset:'100%','stop-color':col,'stop-opacity':'.72'},null,grad);
+});
+
 el('circle',{cx:190,cy:190,r:177,fill:'#123b45',stroke:'#f4c66b','stroke-width':4});
 T.forEach((x,i)=>{if(!vis(x))return;const on=i===sel&&!showM,ro=x.r+9,ri=x.r-9;
  el('circle',{cx:190,cy:190,r:x.r,fill:'none',stroke:x.c,'stroke-width':1.2,'stroke-opacity':on?.9:.35},'rg');
@@ -580,7 +591,7 @@ T.forEach((x,i)=>{if(!vis(x))return;const on=i===sel&&!showM,ro=x.r+9,ri=x.r-9;
   const ghost=i===0?H[0].find(h=>h.g&&!gone(h)&&Math.round(h.f*N)%N===st):null;
   const base=x.c;
   const fill=active?(x.c):base;
-  const path=el('path',{d:sectorPath(ro,ri,a0,a1),fill,stroke:'#071a20','stroke-width':2.2,'stroke-linejoin':'round','data-track':i,'data-step':st,style:(active?(active.v<.4?'fill-opacity:.48':active.v<.7?'fill-opacity:.72':'fill-opacity:1'):'')+(active&&active.o?';stroke:#fff2d6;stroke-width:3':'')},active?'d':'tile');
+  const path=el('path',{d:sectorPath(ro,ri,a0,a1),fill:active?`url(#bulbCell${i})`:fill,stroke:'#071a20','stroke-width':2.2,'stroke-linejoin':'round','data-track':i,'data-step':st,style:(active?'fill-opacity:1':'')+(active&&active.o?';stroke:#fff2d6;stroke-width:3':'')},active?'d':'tile');
   if(ghost){const gp=el('path',{d:sectorPath(ro,ri,a0,a1),fill:x.c,stroke:x.c,'stroke-width':1.4,'stroke-dasharray':'2 2','stroke-linejoin':'round','fill-opacity':.20,'stroke-opacity':.62,'pointer-events':'none','data-ghost-step':st},'ghost-cell');ghost.el=gp;}
   // Invisible, full-width tap target: the visual gap remains, but a finger
   // does not need pixel-perfect accuracy to hit the intended cell.
@@ -1614,5 +1625,42 @@ input[type=range]{accent-color:#ff7139!important}
   box-shadow:0 0 0 2px #071a20,0 0 8px #ff9466!important;
 }
 #c .ghost-cell{pointer-events:none!important}
+
+
+/* Toy-like plastic step keys: raised inactive caps, illuminated centre on active hits. */
+#c .tile{
+  stroke:#071a20!important;
+  stroke-width:2.8!important;
+  stroke-linejoin:round!important;
+  filter:drop-shadow(1px 3px 0 #020d11) drop-shadow(0 -1px 0 #ffffff66)!important;
+}
+#c .tile[data-track="0"]{fill:#FF7139!important;fill-opacity:.52!important}
+#c .tile[data-track="1"]{fill:#20C9B0!important;fill-opacity:.52!important}
+#c .tile[data-track="2"]{fill:#FFD34E!important;fill-opacity:.52!important}
+#c .tile[data-track="3"]{fill:#A7E6D7!important;fill-opacity:.52!important}
+#c .tile[data-track="4"]{fill:#F5B942!important;fill-opacity:.52!important}
+#c .tile[data-track="5"]{fill:#FF9466!important;fill-opacity:.52!important}
+#c .d{
+  stroke:#071a20!important;
+  stroke-width:3.1!important;
+  stroke-linejoin:round!important;
+  filter:drop-shadow(1px 3px 0 #020d11) drop-shadow(0 0 5px #fff0b0) drop-shadow(0 0 9px currentColor)!important;
+  paint-order:stroke fill!important;
+}
+#c .d[data-track="0"]{color:#FF7139}
+#c .d[data-track="1"]{color:#20C9B0}
+#c .d[data-track="2"]{color:#FFD34E}
+#c .d[data-track="3"]{color:#A7E6D7}
+#c .d[data-track="4"]{color:#F5B942}
+#c .d[data-track="5"]{color:#FF9466}
+#c .ghost-cell{
+  fill:#FF7139!important;
+  fill-opacity:.12!important;
+  stroke:#FF7139!important;
+  stroke-opacity:.34!important;
+  stroke-width:1.6!important;
+  stroke-dasharray:2 2!important;
+  filter:drop-shadow(0 0 2px #FF7139)!important;
+}
 
 </style>
