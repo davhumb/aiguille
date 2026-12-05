@@ -466,6 +466,132 @@ button.on {
 /* The user asked to remove these two controls from the visible face. */
 #fx,#comicfx{display:none!important}
 
+
+/* UNIVERSAL MOLDED-PLASTIC BUTTON PASS */
+button,
+.sample-select,
+.plus {
+  --face-a:#42d7c6;
+  --face-b:#137f83;
+  --face-edge:#071a20;
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  border:3px solid var(--face-edge) !important;
+  border-radius:12px 9px 13px 8px !important;
+  color:#08272d !important;
+  background:
+    linear-gradient(112deg, #ffffff70 0 7%, transparent 20% 76%, #071a201c 100%),
+    linear-gradient(180deg, var(--face-a) 0%, var(--face-b) 100%) !important;
+  box-shadow:
+    0 4px 0 #071a20,
+    0 6px 7px #071a2038,
+    inset 0 2px 0 #ffffffa8,
+    inset 0 -3px 0 #071a2038,
+    inset 2px 0 0 #ffffff30 !important;
+  text-shadow:0 1px 0 #ffffff70 !important;
+  font-weight:900;
+  transition:transform .08s ease, box-shadow .08s ease, filter .12s ease;
+}
+
+/* Small glossy molded highlight; replaces the old dashed inset. */
+button::before,
+.sample-select::before,
+.plus::before {
+  content:"";
+  position:absolute;
+  left:7px;
+  right:22px;
+  top:4px;
+  height:3px;
+  border-radius:99px;
+  background:linear-gradient(90deg,#ffffffb8,#ffffff30,transparent);
+  border:0;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* The little pilot bulb is part of every control, not a star badge. */
+button::after,
+.sample-select::after,
+.plus::after {
+  content:"";
+  position:absolute;
+  width:9px;
+  height:9px;
+  right:5px;
+  top:5px;
+  border-radius:50%;
+  border:1.5px solid #071a20;
+  background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ffe8a0 25%,#ffb52e 58%,#b84c17 100%);
+  box-shadow:0 0 0 1px #ffffff45, 0 0 5px #ffcf5a70, inset 0 -1px 2px #71300c80;
+  pointer-events:none;
+  z-index:2;
+  clip-path:none;
+}
+
+button:active,
+.sample-select:active,
+.plus:active {
+  transform:translate(2px,3px) !important;
+  box-shadow:
+    0 1px 0 #071a20,
+    inset 0 2px 4px #071a2045,
+    inset 0 1px 0 #ffffff70 !important;
+}
+
+button.on,
+#patterns button.on,
+#songline button,
+#pl.on {
+  --face-a:#8af5df;
+  --face-b:#20a994;
+  color:#06272c !important;
+  background:
+    linear-gradient(112deg,#ffffffa0 0 8%,transparent 23% 76%,#071a201c 100%),
+    linear-gradient(180deg,var(--face-a),var(--face-b)) !important;
+  box-shadow:
+    0 4px 0 #071a20,
+    0 0 11px #35e0c277,
+    0 0 20px #35e0c244,
+    inset 0 2px 0 #ffffffc0,
+    inset 0 -3px 0 #08786d55 !important;
+}
+button.on::after,
+#patterns button.on::after,
+#songline button::after,
+#pl.on::after {
+  background:radial-gradient(circle at 35% 30%,#fff 0 13%,#fff9c9 24%,#b9ff76 52%,#20a994 100%);
+  box-shadow:0 0 0 1px #ffffff65,0 0 7px #baff7c,0 0 13px #35e0c2;
+}
+
+/* Keep the transport button warm, like an illuminated amber key. */
+#pl,
+#pl.on {
+  --face-a:#ffd17a;
+  --face-b:#f45b2a;
+  color:#27130b !important;
+  background:
+    linear-gradient(112deg,#ffffffa0 0 8%,transparent 24% 76%,#071a2020 100%),
+    linear-gradient(180deg,var(--face-a),var(--face-b)) !important;
+  box-shadow:0 4px 0 #071a20,0 0 13px #ff713966,inset 0 2px 0 #fff2c4,inset 0 -3px 0 #9c351e66 !important;
+}
+#pl::after {
+  background:radial-gradient(circle at 35% 30%,#fff 0 13%,#fff4c2 24%,#ffe05a 52%,#e86b20 100%);
+  box-shadow:0 0 0 1px #ffffff65,0 0 7px #ffd34e,0 0 13px #ff7139;
+}
+
+/* Color-coded sample controls, matching the instrument palette. */
+.sample-select { --face-a:#ffe5a0; --face-b:#d49b48; color:#271b0d !important; }
+.plus { --face-a:#ffad70; --face-b:#e94d2b; color:#27130b !important; }
+#patterns button { --face-a:#72d9d0; --face-b:#167b78; color:#fff2d6 !important; }
+#patterns button.on { --face-a:#ffad70; --face-b:#f45b2a; color:#27130b !important; }
+#songline button { --face-a:#8af5df; --face-b:#20a994; color:#06272c !important; }
+
+/* Remove the old alternating tilt: the controls now feel like one molded panel. */
+button:nth-child(3n) { transform:none !important; }
+button:nth-child(3n):active { transform:translate(2px,3px) !important; }
+
 </style></head><body><main id="cabinet">
 <header class="brand"><img class="brand-poster-logo" src="./assets/brand-celluloid-circles.png" alt="Celluloïd Circles"></header>
 <svg id="c" viewBox="0 0 380 380" role="img" aria-label="Séquenceur circulaire"></svg><div id="mdesc"></div>
