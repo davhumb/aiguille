@@ -3,173 +3,367 @@
     {
       "id": "kick-01",
       "name": "Kick 01",
-      "url": "sounds/kicks/Kick.wav"
+      "url": "sounds/kicks/Kick #1.wav"
     },
     {
       "id": "kick-02",
       "name": "Kick 02",
-      "url": "sounds/kicks/RZA Kick (100).wav"
+      "url": "sounds/kicks/Kick #2.wav"
     },
     {
       "id": "kick-03",
       "name": "Kick 03",
-      "url": "sounds/kicks/RZA Kick (107).wav"
+      "url": "sounds/kicks/Kick #3.wav"
     },
     {
       "id": "kick-04",
       "name": "Kick 04",
-      "url": "sounds/kicks/RZA Kick (115).wav"
+      "url": "sounds/kicks/Kick #4.wav"
     },
     {
       "id": "kick-05",
       "name": "Kick 05",
-      "url": "sounds/kicks/RZA Kick (121).wav"
+      "url": "sounds/kicks/Kick #5.wav"
     },
     {
       "id": "kick-06",
       "name": "Kick 06",
-      "url": "sounds/kicks/RZA Kick (125).wav"
+      "url": "sounds/kicks/Kick #6.wav"
     },
     {
       "id": "kick-07",
       "name": "Kick 07",
-      "url": "sounds/kicks/RZA Kick (145).wav"
+      "url": "sounds/kicks/Kick #7.wav"
     },
     {
       "id": "kick-08",
       "name": "Kick 08",
-      "url": "sounds/kicks/RZA Kick (146).wav"
+      "url": "sounds/kicks/Kick #8.wav"
     },
     {
       "id": "kick-09",
       "name": "Kick 09",
-      "url": "sounds/kicks/RZA Kick (155).wav"
+      "url": "sounds/kicks/Kick #9.wav"
     },
     {
       "id": "kick-10",
       "name": "Kick 10",
-      "url": "sounds/kicks/RZA Kick (157).wav"
+      "url": "sounds/kicks/Kick #10.wav"
     },
     {
       "id": "kick-11",
       "name": "Kick 11",
+      "url": "sounds/kicks/Kick #11.wav"
+    },
+    {
+      "id": "kick-12",
+      "name": "Kick 12",
+      "url": "sounds/kicks/Kick #12.wav"
+    },
+    {
+      "id": "kick-13",
+      "name": "Kick 13",
+      "url": "sounds/kicks/Kick.wav"
+    },
+    {
+      "id": "kick-14",
+      "name": "Kick 14",
+      "url": "sounds/kicks/RZA Kick (100).wav"
+    },
+    {
+      "id": "kick-15",
+      "name": "Kick 15",
+      "url": "sounds/kicks/RZA Kick (103).wav"
+    },
+    {
+      "id": "kick-16",
+      "name": "Kick 16",
+      "url": "sounds/kicks/RZA Kick (105).wav"
+    },
+    {
+      "id": "kick-17",
+      "name": "Kick 17",
+      "url": "sounds/kicks/RZA Kick (107).wav"
+    },
+    {
+      "id": "kick-18",
+      "name": "Kick 18",
+      "url": "sounds/kicks/RZA Kick (115).wav"
+    },
+    {
+      "id": "kick-19",
+      "name": "Kick 19",
+      "url": "sounds/kicks/RZA Kick (121).wav"
+    },
+    {
+      "id": "kick-20",
+      "name": "Kick 20",
+      "url": "sounds/kicks/RZA Kick (124).wav"
+    },
+    {
+      "id": "kick-21",
+      "name": "Kick 21",
+      "url": "sounds/kicks/RZA Kick (125).wav"
+    },
+    {
+      "id": "kick-22",
+      "name": "Kick 22",
+      "url": "sounds/kicks/RZA Kick (127).wav"
+    },
+    {
+      "id": "kick-23",
+      "name": "Kick 23",
+      "url": "sounds/kicks/RZA Kick (143).wav"
+    },
+    {
+      "id": "kick-24",
+      "name": "Kick 24",
+      "url": "sounds/kicks/RZA Kick (145).wav"
+    },
+    {
+      "id": "kick-25",
+      "name": "Kick 25",
+      "url": "sounds/kicks/RZA Kick (146).wav"
+    },
+    {
+      "id": "kick-26",
+      "name": "Kick 26",
+      "url": "sounds/kicks/RZA Kick (147).wav"
+    },
+    {
+      "id": "kick-27",
+      "name": "Kick 27",
+      "url": "sounds/kicks/RZA Kick (155).wav"
+    },
+    {
+      "id": "kick-28",
+      "name": "Kick 28",
+      "url": "sounds/kicks/RZA Kick (157).wav"
+    },
+    {
+      "id": "kick-29",
+      "name": "Kick 29",
       "url": "sounds/kicks/RZA Kick (160).wav"
+    },
+    {
+      "id": "kick-30",
+      "name": "Kick 30",
+      "url": "sounds/kicks/RZA Kick (198).wav"
+    },
+    {
+      "id": "kick-31",
+      "name": "Kick 31",
+      "url": "sounds/kicks/RZA Kick (203).wav"
     }
   ],
   "snares": [
     {
       "id": "snare-01",
       "name": "Snare 01",
-      "url": "sounds/snares/Snare.wav"
+      "url": "sounds/snares/RZA Snare (4).WAV"
     },
     {
       "id": "snare-02",
       "name": "Snare 02",
-      "url": "sounds/snares/RZA Snare (103).wav"
+      "url": "sounds/snares/RZA Snare (11).wav"
     },
     {
       "id": "snare-03",
       "name": "Snare 03",
-      "url": "sounds/snares/RZA Snare (107).wav"
+      "url": "sounds/snares/RZA Snare (38).wav"
     },
     {
       "id": "snare-04",
       "name": "Snare 04",
-      "url": "sounds/snares/RZA Snare (108).wav"
+      "url": "sounds/snares/RZA Snare (44).wav"
     },
     {
       "id": "snare-05",
       "name": "Snare 05",
-      "url": "sounds/snares/RZA Snare (11).wav"
+      "url": "sounds/snares/RZA Snare (45).wav"
     },
     {
       "id": "snare-06",
       "name": "Snare 06",
-      "url": "sounds/snares/RZA Snare (112).wav"
+      "url": "sounds/snares/RZA Snare (62).wav"
     },
     {
       "id": "snare-07",
       "name": "Snare 07",
-      "url": "sounds/snares/RZA Snare (113).wav"
+      "url": "sounds/snares/RZA Snare (88).wav"
     },
     {
       "id": "snare-08",
       "name": "Snare 08",
-      "url": "sounds/snares/RZA Snare (118).wav"
+      "url": "sounds/snares/RZA Snare (92).wav"
     },
     {
       "id": "snare-09",
       "name": "Snare 09",
-      "url": "sounds/snares/RZA Snare (125).wav"
+      "url": "sounds/snares/RZA Snare (96).wav"
     },
     {
       "id": "snare-10",
       "name": "Snare 10",
-      "url": "sounds/snares/RZA Snare (138).wav"
+      "url": "sounds/snares/RZA Snare (101).wav"
     },
     {
       "id": "snare-11",
       "name": "Snare 11",
+      "url": "sounds/snares/RZA Snare (103).wav"
+    },
+    {
+      "id": "snare-12",
+      "name": "Snare 12",
+      "url": "sounds/snares/RZA Snare (105).wav"
+    },
+    {
+      "id": "snare-13",
+      "name": "Snare 13",
+      "url": "sounds/snares/RZA Snare (107).wav"
+    },
+    {
+      "id": "snare-14",
+      "name": "Snare 14",
+      "url": "sounds/snares/RZA Snare (108).wav"
+    },
+    {
+      "id": "snare-15",
+      "name": "Snare 15",
+      "url": "sounds/snares/RZA Snare (112).wav"
+    },
+    {
+      "id": "snare-16",
+      "name": "Snare 16",
+      "url": "sounds/snares/RZA Snare (113).wav"
+    },
+    {
+      "id": "snare-17",
+      "name": "Snare 17",
+      "url": "sounds/snares/RZA Snare (118).wav"
+    },
+    {
+      "id": "snare-18",
+      "name": "Snare 18",
+      "url": "sounds/snares/RZA Snare (125).wav"
+    },
+    {
+      "id": "snare-19",
+      "name": "Snare 19",
+      "url": "sounds/snares/RZA Snare (138).wav"
+    },
+    {
+      "id": "snare-20",
+      "name": "Snare 20",
       "url": "sounds/snares/RZA Snare (149).wav"
+    },
+    {
+      "id": "snare-21",
+      "name": "Snare 21",
+      "url": "sounds/snares/RZA Snare (364).wav"
+    },
+    {
+      "id": "snare-22",
+      "name": "Snare 22",
+      "url": "sounds/snares/RZA Snare (368).wav"
+    },
+    {
+      "id": "snare-23",
+      "name": "Snare 23",
+      "url": "sounds/snares/Snare #1.wav"
+    },
+    {
+      "id": "snare-24",
+      "name": "Snare 24",
+      "url": "sounds/snares/Snare #2.wav"
+    },
+    {
+      "id": "snare-25",
+      "name": "Snare 25",
+      "url": "sounds/snares/Snare #3.wav"
+    },
+    {
+      "id": "snare-26",
+      "name": "Snare 26",
+      "url": "sounds/snares/Snare #4.wav"
+    },
+    {
+      "id": "snare-27",
+      "name": "Snare 27",
+      "url": "sounds/snares/Snare #5.wav"
+    },
+    {
+      "id": "snare-28",
+      "name": "Snare 28",
+      "url": "sounds/snares/Snare #6.wav"
+    },
+    {
+      "id": "snare-29",
+      "name": "Snare 29",
+      "url": "sounds/snares/Snare #7.wav"
+    },
+    {
+      "id": "snare-30",
+      "name": "Snare 30",
+      "url": "sounds/snares/Snare #8.wav"
+    },
+    {
+      "id": "snare-31",
+      "name": "Snare 31",
+      "url": "sounds/snares/Snare #9.wav"
+    },
+    {
+      "id": "snare-32",
+      "name": "Snare 32",
+      "url": "sounds/snares/Snare #10.wav"
+    },
+    {
+      "id": "snare-33",
+      "name": "Snare 33",
+      "url": "sounds/snares/Snare #11.wav"
+    },
+    {
+      "id": "snare-34",
+      "name": "Snare 34",
+      "url": "sounds/snares/Snare #12.wav"
+    },
+    {
+      "id": "snare-35",
+      "name": "Snare 35",
+      "url": "sounds/snares/Snare #13.wav"
+    },
+    {
+      "id": "snare-36",
+      "name": "Snare 36",
+      "url": "sounds/snares/Snare #14.wav"
+    },
+    {
+      "id": "snare-37",
+      "name": "Snare 37",
+      "url": "sounds/snares/Snare #15.wav"
+    },
+    {
+      "id": "snare-38",
+      "name": "Snare 38",
+      "url": "sounds/snares/Snare #16.wav"
+    },
+    {
+      "id": "snare-39",
+      "name": "Snare 39",
+      "url": "sounds/snares/Snare #17.wav"
+    },
+    {
+      "id": "snare-40",
+      "name": "Snare 40",
+      "url": "sounds/snares/Snare #18.wav"
+    },
+    {
+      "id": "snare-41",
+      "name": "Snare 41",
+      "url": "sounds/snares/Snare.wav"
     }
   ],
-  "hihats": [
-    {
-      "id": "hihat-01",
-      "name": "Hi-hat 01",
-      "url": "sounds/hats/RZA Closed Hat (1).wav"
-    },
-    {
-      "id": "hihat-02",
-      "name": "Hi-hat 02",
-      "url": "sounds/hats/RZA Closed Hat (10).wav"
-    },
-    {
-      "id": "hihat-03",
-      "name": "Hi-hat 03",
-      "url": "sounds/hats/RZA Closed Hat (100).WAV"
-    },
-    {
-      "id": "hihat-04",
-      "name": "Hi-hat 04",
-      "url": "sounds/hats/RZA Closed Hat (113).wav"
-    },
-    {
-      "id": "hihat-05",
-      "name": "Hi-hat 05",
-      "url": "sounds/hats/RZA Closed Hat (116).wav"
-    },
-    {
-      "id": "hihat-06",
-      "name": "Hi-hat 06",
-      "url": "sounds/hats/RZA Closed Hat (128).wav"
-    },
-    {
-      "id": "hihat-07",
-      "name": "Hi-hat 07",
-      "url": "sounds/hats/RZA Closed Hat (14).wav"
-    },
-    {
-      "id": "hihat-08",
-      "name": "Hi-hat 08",
-      "url": "sounds/hats/RZA Closed Hat (145).wav"
-    },
-    {
-      "id": "hihat-09",
-      "name": "Hi-hat 09",
-      "url": "sounds/hats/RZA Closed Hat (147).wav"
-    },
-    {
-      "id": "hihat-10",
-      "name": "Hi-hat 10",
-      "url": "sounds/hats/RZA Closed Hat (153).wav"
-    },
-    {
-      "id": "hihat-11",
-      "name": "Hi-hat 11",
-      "url": "sounds/hats/RZA Closed Hat (19).wav"
-    }
-  ],
+  "hihats": [],
   "claps": [
     {
       "id": "clap-01",
@@ -179,32 +373,39 @@
     {
       "id": "clap-02",
       "name": "Clap 02",
-      "url": "sounds/claps/RZA Clap (10).wav"
+      "url": "sounds/claps/RZA Clap (9).wav"
     },
     {
       "id": "clap-03",
       "name": "Clap 03",
-      "url": "sounds/claps/RZA Clap (11).wav"
+      "url": "sounds/claps/RZA Clap (10).wav"
     },
     {
       "id": "clap-04",
       "name": "Clap 04",
-      "url": "sounds/claps/RZA Clap (15).wav"
+      "url": "sounds/claps/RZA Clap (11).wav"
     },
     {
       "id": "clap-05",
       "name": "Clap 05",
-      "url": "sounds/claps/RZA Clap (17).wav"
+      "url": "sounds/claps/RZA Clap (15).wav"
     },
     {
       "id": "clap-06",
       "name": "Clap 06",
-      "url": "sounds/claps/RZA Clap (25).wav"
+      "url": "sounds/claps/RZA Clap (17).wav"
     },
     {
       "id": "clap-07",
       "name": "Clap 07",
-      "url": "sounds/claps/RZA Clap (9).wav"
+      "url": "sounds/claps/RZA Clap (25).wav"
+    }
+  ],
+  "rolls": [
+    {
+      "id": "roll-01",
+      "name": "Roll 01",
+      "url": "sounds/rolls/Fill.wav"
     }
   ]
 }
