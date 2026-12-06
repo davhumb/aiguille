@@ -363,7 +363,143 @@
       "url": "sounds/snares/Snare.wav"
     }
   ],
-  "hihats": [],
+  "hihats": [
+    {
+      "id": "hihat-01",
+      "name": "Hi-hat 01",
+      "url": "sounds/hats/Hat #1.wav"
+    },
+    {
+      "id": "hihat-02",
+      "name": "Hi-hat 02",
+      "url": "sounds/hats/Hat #2.wav"
+    },
+    {
+      "id": "hihat-03",
+      "name": "Hi-hat 03",
+      "url": "sounds/hats/Hat #3.wav"
+    },
+    {
+      "id": "hihat-04",
+      "name": "Hi-hat 04",
+      "url": "sounds/hats/Hat #4.wav"
+    },
+    {
+      "id": "hihat-05",
+      "name": "Hi-hat 05",
+      "url": "sounds/hats/Hat #5.wav"
+    },
+    {
+      "id": "hihat-06",
+      "name": "Hi-hat 06",
+      "url": "sounds/hats/Hat #6.wav"
+    },
+    {
+      "id": "hihat-07",
+      "name": "Hi-hat 07",
+      "url": "sounds/hats/Hat #7.wav"
+    },
+    {
+      "id": "hihat-08",
+      "name": "Hi-hat 08",
+      "url": "sounds/hats/Hat #8.wav"
+    },
+    {
+      "id": "hihat-09",
+      "name": "Hi-hat 09",
+      "url": "sounds/hats/Hat #9.wav"
+    },
+    {
+      "id": "hihat-10",
+      "name": "Hi-hat 10",
+      "url": "sounds/hats/Hat #10.wav"
+    },
+    {
+      "id": "hihat-11",
+      "name": "Hi-hat 11",
+      "url": "sounds/hats/Hat #11.wav"
+    },
+    {
+      "id": "hihat-12",
+      "name": "Hi-hat 12",
+      "url": "sounds/hats/Hat #12.wav"
+    },
+    {
+      "id": "hihat-13",
+      "name": "Hi-hat 13",
+      "url": "sounds/hats/Hat #13.wav"
+    },
+    {
+      "id": "hihat-14",
+      "name": "Hi-hat 14",
+      "url": "sounds/hats/Hat #14.wav"
+    },
+    {
+      "id": "hihat-15",
+      "name": "Hi-hat 15",
+      "url": "sounds/hats/Hat #15.wav"
+    },
+    {
+      "id": "hihat-16",
+      "name": "Hi-hat 16",
+      "url": "sounds/hats/Hat #16.wav"
+    },
+    {
+      "id": "hihat-17",
+      "name": "Hi-hat 17",
+      "url": "sounds/hats/RZA Closed Hat (1).wav"
+    },
+    {
+      "id": "hihat-18",
+      "name": "Hi-hat 18",
+      "url": "sounds/hats/RZA Closed Hat (10).wav"
+    },
+    {
+      "id": "hihat-19",
+      "name": "Hi-hat 19",
+      "url": "sounds/hats/RZA Closed Hat (14).wav"
+    },
+    {
+      "id": "hihat-20",
+      "name": "Hi-hat 20",
+      "url": "sounds/hats/RZA Closed Hat (19).wav"
+    },
+    {
+      "id": "hihat-21",
+      "name": "Hi-hat 21",
+      "url": "sounds/hats/RZA Closed Hat (100).WAV"
+    },
+    {
+      "id": "hihat-22",
+      "name": "Hi-hat 22",
+      "url": "sounds/hats/RZA Closed Hat (113).wav"
+    },
+    {
+      "id": "hihat-23",
+      "name": "Hi-hat 23",
+      "url": "sounds/hats/RZA Closed Hat (116).wav"
+    },
+    {
+      "id": "hihat-24",
+      "name": "Hi-hat 24",
+      "url": "sounds/hats/RZA Closed Hat (128).wav"
+    },
+    {
+      "id": "hihat-25",
+      "name": "Hi-hat 25",
+      "url": "sounds/hats/RZA Closed Hat (145).wav"
+    },
+    {
+      "id": "hihat-26",
+      "name": "Hi-hat 26",
+      "url": "sounds/hats/RZA Closed Hat (147).wav"
+    },
+    {
+      "id": "hihat-27",
+      "name": "Hi-hat 27",
+      "url": "sounds/hats/RZA Closed Hat (153).wav"
+    }
+  ],
   "claps": [
     {
       "id": "clap-01",
