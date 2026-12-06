@@ -466,8 +466,134 @@ button.on {
 /* The user asked to remove these two controls from the visible face. */
 #fx,#comicfx{display:none!important}
 
+
+/* UNIVERSAL MOLDED-PLASTIC BUTTON PASS */
+button,
+.sample-select,
+.plus {
+  --face-a:#42d7c6;
+  --face-b:#137f83;
+  --face-edge:#071a20;
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  border:3px solid var(--face-edge) !important;
+  border-radius:12px 9px 13px 8px !important;
+  color:#08272d !important;
+  background:
+    linear-gradient(112deg, #ffffff70 0 7%, transparent 20% 76%, #071a201c 100%),
+    linear-gradient(180deg, var(--face-a) 0%, var(--face-b) 100%) !important;
+  box-shadow:
+    0 4px 0 #071a20,
+    0 6px 7px #071a2038,
+    inset 0 2px 0 #ffffffa8,
+    inset 0 -3px 0 #071a2038,
+    inset 2px 0 0 #ffffff30 !important;
+  text-shadow:0 1px 0 #ffffff70 !important;
+  font-weight:900;
+  transition:transform .08s ease, box-shadow .08s ease, filter .12s ease;
+}
+
+/* Small glossy molded highlight; replaces the old dashed inset. */
+button::before,
+.sample-select::before,
+.plus::before {
+  content:"";
+  position:absolute;
+  left:7px;
+  right:22px;
+  top:4px;
+  height:3px;
+  border-radius:99px;
+  background:linear-gradient(90deg,#ffffffb8,#ffffff30,transparent);
+  border:0;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* The little pilot bulb is part of every control, not a star badge. */
+button::after,
+.sample-select::after,
+.plus::after {
+  content:"";
+  position:absolute;
+  width:9px;
+  height:9px;
+  right:5px;
+  top:5px;
+  border-radius:50%;
+  border:1.5px solid #071a20;
+  background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ffe8a0 25%,#ffb52e 58%,#b84c17 100%);
+  box-shadow:0 0 0 1px #ffffff45, 0 0 5px #ffcf5a70, inset 0 -1px 2px #71300c80;
+  pointer-events:none;
+  z-index:2;
+  clip-path:none;
+}
+
+button:active,
+.sample-select:active,
+.plus:active {
+  transform:translate(2px,3px) !important;
+  box-shadow:
+    0 1px 0 #071a20,
+    inset 0 2px 4px #071a2045,
+    inset 0 1px 0 #ffffff70 !important;
+}
+
+button.on,
+#patterns button.on,
+#songline button,
+#pl.on {
+  --face-a:#8af5df;
+  --face-b:#20a994;
+  color:#06272c !important;
+  background:
+    linear-gradient(112deg,#ffffffa0 0 8%,transparent 23% 76%,#071a201c 100%),
+    linear-gradient(180deg,var(--face-a),var(--face-b)) !important;
+  box-shadow:
+    0 4px 0 #071a20,
+    0 0 11px #35e0c277,
+    0 0 20px #35e0c244,
+    inset 0 2px 0 #ffffffc0,
+    inset 0 -3px 0 #08786d55 !important;
+}
+button.on::after,
+#patterns button.on::after,
+#songline button::after,
+#pl.on::after {
+  background:radial-gradient(circle at 35% 30%,#fff 0 13%,#fff9c9 24%,#b9ff76 52%,#20a994 100%);
+  box-shadow:0 0 0 1px #ffffff65,0 0 7px #baff7c,0 0 13px #35e0c2;
+}
+
+/* Keep the transport button warm, like an illuminated amber key. */
+#pl,
+#pl.on {
+  --face-a:#ffd17a;
+  --face-b:#f45b2a;
+  color:#27130b !important;
+  background:
+    linear-gradient(112deg,#ffffffa0 0 8%,transparent 24% 76%,#071a2020 100%),
+    linear-gradient(180deg,var(--face-a),var(--face-b)) !important;
+  box-shadow:0 4px 0 #071a20,0 0 13px #ff713966,inset 0 2px 0 #fff2c4,inset 0 -3px 0 #9c351e66 !important;
+}
+#pl::after {
+  background:radial-gradient(circle at 35% 30%,#fff 0 13%,#fff4c2 24%,#ffe05a 52%,#e86b20 100%);
+  box-shadow:0 0 0 1px #ffffff65,0 0 7px #ffd34e,0 0 13px #ff7139;
+}
+
+/* Color-coded sample controls, matching the instrument palette. */
+.sample-select { --face-a:#ffe5a0; --face-b:#d49b48; color:#271b0d !important; }
+.plus { --face-a:#ffad70; --face-b:#e94d2b; color:#27130b !important; }
+#patterns button { --face-a:#72d9d0; --face-b:#167b78; color:#fff2d6 !important; }
+#patterns button.on { --face-a:#ffad70; --face-b:#f45b2a; color:#27130b !important; }
+#songline button { --face-a:#8af5df; --face-b:#20a994; color:#06272c !important; }
+
+/* Remove the old alternating tilt: the controls now feel like one molded panel. */
+button:nth-child(3n) { transform:none !important; }
+button:nth-child(3n):active { transform:translate(2px,3px) !important; }
+
 </style></head><body><main id="cabinet">
-<header class="brand"><img class="brand-poster-logo" src="./assets/brand-1973.png" alt="Celluloïd Circles 1973"></header>
+<header class="brand"><img class="brand-poster-logo" src="./assets/brand-celluloid-circles.png" alt="Celluloïd Circles"></header>
 <svg id="c" viewBox="0 0 380 380" role="img" aria-label="Séquenceur circulaire"></svg><div id="mdesc"></div>
 <div id="ctl"><div class="transport-poster"><div class="transport-unit"><button id="pl" aria-label="Lecture"><span class="play-symbol" aria-hidden="true"></span></button></div><div class="transport-actions"><button id="un">Annuler</button><button id="cl">Effacer</button></div></div><div class="row legacy-tools"><button id="gh">Vélo 100%</button><button id="rl">Roll ×1</button><button id="ch">Chance 100%</button><button id="op">Ouvert</button><button id="ex">Export</button><div class="seg" id="sg"></div></div>
 <div class="row"><label>Cadence <input id="bp" type="range" min="60" max="140" value="88"><b id="bv">88</b></label><label>Swing <input id="sw" type="range" min="0" max="100" value="0"></label><button id="bh">Trou noir</button><button id="gk" aria-pressed="false">Ghost Kick OFF</button><button id="cr">Crusher OFF</button><button id="sb">Modèles</button><button id="fx" class="on">Effets</button><button id="comicfx">Comic ON</button><button id="fz">Plein écran</button></div></div>
@@ -493,7 +619,7 @@ const M={n:'Master',c:'#FFD34E',l:['Vol','Filtre','Reverb','Dist','Delay','Fdbk'
 const H=T.map(()=>[]);
 const RL=[1,2,3,4],VL=[1,.7,.5,.2],aud=i=>{const so=T.some(x=>x.solo);return !T[i].mute&&(!so||T[i].solo)};
 [[0,6,10],[4,12],[12],[0,2,4,6,8,10,12,14],[],[],[],[]].forEach((a,i)=>a.forEach(s=>H[i].push({f:s/16,v:1})));H[0].push({f:13/16,v:.2});H[3].find(h=>h.f===14/16).o=1;
-let wfT=-1,wd=null,patterns=Array.from({length:4},()=>null),activePattern=0,song=[],N=16,bpm=88,swing=0,sel=0,showM=false,vl=0,hist=[],playing=false,ac,out,nb,step=0,next=0,q=[],cur=null,timer,head,headA=0,arm=null,drag=null,lastTap=null,tmr,up=0,G={},bus=[],snd=[],dst=[],dsn=[],pans=[],chokeG=null,opn=false,fx=true,crushOn=false,rli=0,barN=0,svT,bh=false,chi=0,smode=0,comicFx=true,ghostMode=false;
+let wfT=-1,wd=null,patterns=Array.from({length:4},()=>null),activePattern=0,song=[],N=16,bpm=88,swing=0,sel=0,showM=false,vl=0,hist=[],playing=false,loopSong=true,ac,out,nb,step=0,next=0,q=[],cur=null,timer,head,headA=0,arm=null,drag=null,lastTap=null,tmr,up=0,G={},bus=[],snd=[],dst=[],dsn=[],pans=[],chokeG=null,opn=false,fx=true,crushOn=false,rli=0,barN=0,svT,bh=false,chi=0,smode=0,comicFx=true,ghostMode=false;
 function init(){if(ac){ac.resume();return}
 ac=new(window.AudioContext||window.webkitAudioContext)();
 nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;graph()}
@@ -861,7 +987,7 @@ function blank(){return{N:16,fx:true,bh:false,swing:0,bpm:90,M:BASE.M.slice(),T:
 /* MF DOOM: quatre états d'une même boucle, avec transitions préparées.
    Les variations restent dans les pistes existantes : aucun sample n'est imposé. */
 function buildMFDOOM(){
- const s=blank(); s.bpm=88; s.swing=.28; s.M[6]=.12;
+ const s=blank(); s.bpm=88; s.swing=.22; s.crushOn=true; s.M[1]=.86; s.M[2]=.10; s.M[3]=.06; s.M[4]=.10; s.M[5]=.08; s.M[6]=.12; s.M[8]=.5; s.M[9]=.16; s.M[10]=.12;
  s.M[1]=.88; s.M[2]=.08; s.M[3]=.06; s.M[4]=.12; s.M[5]=.08;
  const h=(step,v=1,extra={})=>hit(step,v,extra);
  const A=[[],[],[],[],[],[]];
@@ -893,44 +1019,6 @@ function buildMFDOOM(){
  return s;
 }
 
-/* RZA : quatre scènes d'une même chambre. Batterie lourde, espaces, ghosts et ponctuations. */
-function buildRZA(){
- const s=blank(); s.bpm=88; s.swing=.18; s.M[6]=.24;
- // Grain et profondeur modérés : le caractère vient d'abord du placement.
- s.M[1]=.70; s.M[2]=.16; s.M[3]=.22; s.M[4]=.16; s.M[5]=.20;
- const h=(step,v=1,extra={})=>hit(step,v,extra);
- const make=()=>[[],[],[],[],[],[]];
- const A=make();
- A[0]=[h(0,.98),h(6.5,.72),h(9,.62),h(14.5,.20)];
- A[1]=[h(4,.98),h(12,1),h(8.5,.24)];
- A[3]=[h(2,.38),h(6,.30),h(10,.40),h(14,.28)];
- A[4]=[h(7.5,.26),h(15,.20)];
- const B=make();
- B[0]=[h(0,.98),h(3.5,.34),h(6.5,.72),h(9,.62),h(11.5,.40),h(14.5,.20)];
- B[1]=[h(4,.98),h(12,1),h(8.5,.22),h(15.25,.25)];
- B[2]=[h(12,.26)];
- B[3]=[h(2,.36),h(6,.28),h(10,.40),h(13.5,.22)];
- B[4]=[h(3,.22),h(7.5,.25),h(11,.18),h(15,.2)];
- const C=make();
- C[0]=[h(0,.92),h(9,.58)];
- C[1]=[h(4,.95),h(12,.95)];
- C[3]=[h(6,.24),h(14,.28)];
- C[4]=[h(7.5,.20)];
- const D=make();
- D[0]=[h(0,.98),h(5.5,.42),h(6.5,.68),h(9,.62),h(13.5,.34),h(15.5,.22)];
- D[1]=[h(4,1),h(12,1),h(14.5,.28),h(15.25,.18)];
- D[2]=[h(11.5,.24)];
- D[3]=[h(2,.36),h(6,.30),h(10,.38),h(12,.30),h(14,.26),h(15.5,.22)];
- D[4]=[h(3,.20),h(7.5,.25),h(11,.22),h(14.5,.18)];
- D[5]=[h(15,.26,{r:2})];
- const pats=[A,B,C,D];
- s.patterns=pats.map(p=>p.map(a=>a.map(x=>({...x}))));
- s.H=pats[0].map(a=>a.map(x=>({...x})));
- // Forme de morceau avec retour au thème : A / A / B / A / C / D / A.
- s.song=[0,0,1,0,2,3,0]; s.activePattern=0;
- return s;
-}
-
 const BB=()=>{const s=blank(),t=s.T;s.bpm=90;s.swing=.35;t[0].p[0]=.35;t[0].p[1]=.55;t[3].p[3]=.55;s.M[6]=.12;
 s.H[0]=[hit(0),hit(7),hit(10),hit(13,.2)];s.H[1]=[hit(4),hit(12),hit(15,.2)];s.H[3]=[0,2,4,6,8,10,12,14].map(k=>hit(k,k%4?.7:1,k===14?{o:1}:null));return s};
 const LF=()=>{const s=blank(),t=s.T;s.bpm=82;s.swing=.4;
@@ -953,88 +1041,96 @@ const PAR=s=>{const m=/^([\d.]+)(?:~([\d.]+))?(o)?(?:r(\d))?(?:c(\d+))?$/.exec(s
 const L=s=>(s||'').trim().split(/\s+/).filter(Boolean).map(PAR).filter(Boolean);
 const h8=(a,b,o)=>[0,2,4,6,8,10,12,14].map(k=>k+'~'+(k%4?b:a)+(k===o?'o':'')).join(' ');
 const S=[
-{n:'9th Wonder',d:'Soul chaleureuse, swing doux, hi-hat léger',b:90,s:.5,hu:.18,r:[.46,.56,.5,.44],k:'0 6 10 14~.3',g:'4.5~.18 11.5~.2',sn:'4 12',c:'',h:h8(.75,.55,14),p:[0,0,.3,0,1,.55,3,3,.5,1,5,.15,1,8,.1],m:[1,.88,2,.6]},
-{n:'A Tribe Called Quest',d:'Swing marqué, jazzy, kick et snare qui respirent',b:94,s:.55,hu:.2,r:[.46,.56,.5,.44],k:'0 3.5~.8 7 10~.9 13~.4',sn:'4 12',c:'',h:h8(.8,.55),p:[0,0,.3,0,1,.55,1,5,.2,3,3,.5],m:[1,.92,2,.55]},
-{n:'Buckwild',d:'Jazzy, swing souple, kicks syncopés',b:91,s:.45,hu:.2,r:[.46,.56,.5,.44],k:'0 3.5~.8 7 10 13~.5',g:'5.5~.2 11.5~.18',sn:'4 12',c:'',h:h8(.7,.5),p:[],m:[1,.9,2,.5]},
-{n:'Da Beatminerz',d:'Sombre et granuleux, basses lourdes',b:90,s:.25,hu:.2,r:[],k:'0 6.5~.9 9 10.5~.5',sn:'4 12',c:'',h:'2~.4 6~.4 10~.4 14~.4',p:[1,8,.35,0,8,.3],m:[1,.72,2,.45]},
-{n:'Danger Mouse',d:'Cinéma poussiéreux, drums épais, peu d\u2019éléments',b:86,s:.25,hu:.15,r:[.5,.54,.5,.46],k:'0 10 11.5~.6',sn:'4 12',c:'',h:'2~.5 6~.5 10~.5 14~.5',p:[0,0,.25,0,1,.65,1,5,.35,1,8,.2,3,3,.45],m:[1,.85,2,.7,4,.3,5,.4]},
-{n:'Diamond D',d:'Drums bruts, ambiance Bronx, léger grain',b:91,s:.35,hu:.2,r:[.48,.56,.5,.44],k:'0 5~.9 10',sn:'4 12',c:'',h:h8(.75,.55),p:[1,8,.3,3,8,.2,3,3,.5],m:[1,.85]},
-{n:'DJ Muggs',d:'Menaçant, kick grave et long, hi-hat minimal',b:90,s:.15,hu:.15,r:[.5,.54,.5,.46],k:'0 8~.9 10',sn:'4 12',c:'',h:'2~.4 6~.4 10~.4 14~.4',p:[0,0,.15,0,1,.7,1,8,.3,1,5,.25],m:[1,.7,2,.5]},
-{n:'DJ Premier',d:'Serré et dur, kick et snare appuyés, hi-hat discret',b:94,s:.2,hu:.08,r:[.5,.5,.5,.5],k:'0 3 10',sn:'4 12 15~.35',c:'',h:h8(.5,.4,14),p:[0,1,.45,0,2,.7,0,3,1,1,2,.8,1,1,.3,1,6,.1],m:[3,.06]},
-{n:'Dr. Dre (années 90)',d:'Lent et sec, rebond, clap sur la snare',b:92,s:.25,hu:.1,r:[.5,.52,.5,.48],k:'0 3.5~.9 10',sn:'4 12',c:'4~.7 12~.7',h:'0~.6 2~.5 4~.6 6~.5 8~.6 10~.5 12~.6 14~.5 15~.4r2',p:[0,0,.2,0,1,.5,0,3,1,1,6,.08],m:[3,.06]},
-{n:'Easy Mo Bee',d:'Boom bap new-yorkais classique, simple et direct',b:92,s:.3,hu:.12,r:[],k:'0 6 10',sn:'4 12 15~.3',c:'',h:h8(.7,.5,14),p:[1,8,.2,0,1,.5],m:[]},
-{n:'Erick Sermon',d:'Funk lourd, kicks profonds et nombreux',b:96,s:.2,hu:.1,r:[],k:'0 3 6 10 13~.6',sn:'4 12',c:'',h:h8(.8,.55,14),p:[0,0,.2,0,1,.6,0,3,1],m:[]},
-{n:'Flying Lotus',d:'Décalé et électronique, snare hors grille, delay',b:92,s:.6,hu:.4,r:[.5,.6,.55,.42],k:'0 3.5~.9 6.5 10 11.5~.5',sn:'4.5 12 14~.4',c:'10.5~.5c75',h:'1~.4 3.5~.4 5~.35 7~.4 9~.4 11~.35 13.5~.4 15~.4',p:[0,0,.25,1,6,.15,1,9,.2,3,9,.2],m:[1,.9,4,.35,5,.45]},
-{n:'Havoc (Mobb Deep)',d:'Sombre et épuré, snare sèche, beaucoup de silence',b:90,s:.2,hu:.2,r:[.5,.54,.5,.46],k:'0 9~.9',sn:'4 12',c:'',h:'2~.4 6~.4 10~.4 14~.4',p:[0,0,.25,0,1,.6,1,1,.45,1,2,.7,1,5,.3,1,8,.15],m:[1,.75,2,.65]},
-{n:'J Dilla',d:'Timing flottant, ghosts discrets et swing marqué',f:'LF'},
-{n:'Just Blaze',d:'Énergique, clap sur la snare, kicks francs',b:95,s:.1,hu:.05,r:[],k:'0 3 6 10',sn:'4 12',c:'4~.6 12~.6',h:h8(.8,.6)+' 15~.5',p:[0,3,1,1,3,.9,1,2,.8],m:[3,.1,2,.3]},
-{n:'Kanye West (début 2000)',d:'Drums simples, clap discret, soul accélérée en tête',b:92,s:.2,hu:.1,r:[],k:'0 7~.9 10',sn:'4 12',c:'4~.5',h:h8(.7,.5),p:[],m:[1,1,2,.35]},
-{n:'Knxwledge',d:'Boucles floues, swing lent, très lo-fi',b:84,s:.6,hu:.45,r:[.44,.62,.56,.4],k:'0 4.5~.7 7 10.5~.8',sn:'4~.8 12~.9',c:'12~.4c75',h:'1~.4 3~.35 5~.4 7~.35 9~.4 11~.35 13~.4 15~.35',p:[1,8,.5,3,8,.4,0,8,.3,1,5,.4],m:[1,.7,2,.5]},
-{n:'Large Professor',d:'Drums chauds et un peu sales, squelette clair',b:93,s:.4,hu:.2,r:[],k:'0 3 10 11~.5',sn:'4 12 13.5~.3',c:'',h:h8(.75,.5,14),p:[1,8,.25,0,8,.15],m:[1,.88]},
-{n:'Madlib',d:'Timing flottant, lo-fi, snare qui traîne',b:88,s:.5,hu:.4,r:[.42,.7,.6,.35],k:'0 5~.8 7.5~.5 10~.9',sn:'4~.9 12 13.5~.25',c:'',h:'0~.5 3~.4 6~.5 9~.4 12~.5 14~.35',p:[1,8,.45,0,8,.3,3,8,.35],m:[1,.75,2,.5]},
-{n:'Marley Marl',d:'Drums durs et directs, très francs',b:94,s:.3,hu:.1,r:[],k:'0 3 10 11~.6',sn:'4 12 14.5~.4',c:'',h:h8(.85,.65),p:[0,2,.7,0,3,1,1,2,.8,1,8,.2,0,8,.15],m:[3,.05]},
-{n:'MF DOOM',d:'Boucle simple, breaks découpés, silences malicieux et transitions en collage',b:88,s:.28,hu:.12,r:[.49,.53,.5,.46],k:'0 7 10',g:'3.5~.16 11.5~.14',sn:'4 12',c:'',h:'0~.42 2~.28 4~.4 6~.27 8~.42 10~.28 12~.4 14~.27',p:[0,0,.32,0,1,.55,1,8,.12,3,3,.3],m:[1,.88,2,.08,3,.06,4,.12,5,.08]},
-{n:'Nujabes',d:'Hip-hop jazzy et doux, reverb et delay discrets',b:88,s:.5,hu:.2,r:[.46,.54,.5,.44],k:'0 7~.9 10',sn:'4 12',c:'',h:'2~.5 6~.5 10~.5 14~.5',p:[1,1,.4,1,5,.3],m:[1,.85,2,.65,4,.2]},
-{n:'Oh No',d:'Psychédélique, hi-hat à contretemps, delay long',b:90,s:.4,hu:.35,r:[],k:'0 5~.8 10',sn:'4 12',c:'',h:'3~.4 7~.4 11~.4 15~.4',p:[1,8,.3,0,8,.2],m:[4,.35,5,.5,1,.8]},
-{n:'Pete Rock',d:'Swing chaleureux, kicks souples, ghost discret',b:92,s:.5,hu:.2,r:[.46,.58,.5,.44],k:'0 7 10 13~.3',g:'5.5~.22 9.5~.2 15~.16',sn:'4 12',c:'',h:h8(.75,.55,14),p:[0,0,.3,0,1,.6,1,1,.35,1,5,.15,3,3,.5,1,8,.1],m:[1,.9,2,.6]},
-{n:'Prince Paul',d:'Bancal et espiègle : accents inattendus, rolls, chance',b:94,s:.15,hu:.3,r:[.5,.58,.5,.46],k:'0 5~.9 8 11.5~.7 14~.4',sn:'4 12 15.5~.3',c:'6~.35',h:'1~.4 3~.5 5~.4 7~.5 9~.4 11~.5 13~.4r3 15~.4c75',p:[1,8,.2,2,3,.5],m:[1,.9]},
-{n:'Roc Marciano',d:'Minimal : un kick, la snare, presque rien d\u2019autre',b:88,s:.3,hu:.25,r:[],k:'0',sn:'4 12',c:'',h:'14.5~.3',p:[1,8,.3,0,8,.25],m:[1,.75,2,.45]},
-{n:'RZA',d:'Boom bap rugueux, boucle de batterie cassée, kick grave, snare sèche et ghosts espacés',b:88,s:.18,hu:.24,r:[.46,.62,.5,.4],k:'0 6.5~.88 9~.72',g:'3.5~.2 11.5~.24 14.5~.16',sn:'4 12 8.5~.28',c:'',h:'2~.34 10~.36 14~.3',p:[0,1,.7,0,3,.82,0,4,.38,0,5,.025,0,6,.24,0,8,.28,0,9,.08,1,1,.48,1,3,.8,1,5,.025,1,6,.22,3,1,.16,3,3,.5,3,5,.025],m:[1,.7,2,.16,3,.22,4,.16,5,.2]},
-{n:'Statik Selektah',d:'Boom bap moderne, propre et net',b:93,s:.3,hu:.1,r:[],k:'0 6 10',sn:'4 12',c:'',h:h8(.8,.55,14),p:[],m:[1,1]},
-{n:'The Alchemist',d:'Sombre, boucles étranges, hi-hat rare, delay léger',b:87,s:.3,hu:.3,r:[],k:'0 7.5~.9 10',sn:'4 12',c:'',h:'2~.35 6~.4 10~.35 14~.5',p:[1,8,.3,0,8,.25,1,5,.35],m:[1,.7,2,.6,4,.15]},
-/* Boom bap : nouveaux modèles */
-{n:'Lord Finesse',d:'Boom bap sec, kicks décalés, swing subtil et basse ronde',b:92,s:.38,hu:.2,r:[.48,.55,.5,.44],k:'0 3.5~.75 7 10 13.5~.35',g:'5.5~.18 11.5~.2',sn:'4 12',c:'',h:h8(.72,.48,14),p:[0,0,.25,0,1,.55,1,8,.22],m:[1,.88,2,.55]},
-{n:'Showbiz',d:'Drums lourds, snare qui cogne, groove new-yorkais',b:94,s:.24,hu:.12,r:[],k:'0 3 6.5~.7 10',sn:'4 12 15~.25',c:'',h:h8(.8,.52,14),p:[0,0,.2,0,1,.72,0,3,.8],m:[1,.78,2,.42]},
-{n:'Ski Beatz',d:'Bounce souple, kicks syncopés, hats aérés',b:91,s:.42,hu:.22,r:[.46,.57,.5,.43],k:'0 5.5~.65 7 10 13~.4',sn:'4 12',c:'',h:'2~.55 6~.4 10~.55 14~.4',p:[0,0,.28,1,5,.22,1,8,.18],m:[1,.9,2,.6]},
-{n:'Daringer',d:'Minimalisme froid, drums secs et espaces larges',b:86,s:.18,hu:.18,r:[.5,.52,.5,.46],k:'0 9.5~.75',sn:'4 12',c:'',h:'2~.28 10~.32',p:[0,0,.18,0,1,.58,1,8,.15],m:[1,.68,2,.35]},
-{n:'Apollo Brown',d:'Soul poussiéreuse, batterie organique et chaleureuse',b:88,s:.46,hu:.24,r:[.45,.58,.5,.43],k:'0 6 9.5~.8 13~.3',g:'3.5~.2 11.5~.18',sn:'4 12',c:'',h:h8(.68,.46,14),p:[1,8,.4,0,8,.28,3,8,.22],m:[1,.9,2,.62]},
-{n:'Black Milk',d:'Drums complexes, ghost notes et groove nerveux',b:96,s:.28,hu:.28,r:[.48,.56,.5,.44],k:'0 3.5~.55 7 10 11.5~.35',g:'2.5~.2 5.5~.24 9.5~.18 13.5~.22',sn:'4 12 14.5~.25',c:'',h:'0~.55 2~.35 4~.5 6~.32 8~.55 10~.35 12~.5 14~.32',p:[0,0,.28,0,1,.62,1,8,.2,3,3,.35],m:[1,.9,2,.55]},
-{n:'Marco Polo',d:'Boom bap puissant, breaks francs et snare massive',b:93,s:.22,hu:.12,r:[],k:'0 3 7 10 13~.35',sn:'4 12',c:'',h:h8(.82,.58,14),p:[0,0,.3,0,1,.72,0,3,.8],m:[1,.82,2,.48]},
-{n:'Evidence',d:'Boucles sombres, groove retenu et batterie sèche',b:88,s:.32,hu:.2,r:[.5,.55,.5,.45],k:'0 7.5~.65 10',sn:'4 12',c:'',h:'2~.38 6~.32 10~.38 14~.32',p:[1,8,.3,0,8,.22,1,5,.2],m:[1,.72,2,.4]},
-{n:'Nottz',d:'Drums agressifs, kicks puissants et groove brut',b:96,s:.2,hu:.16,r:[],k:'0 3 6 10 11.5~.6 14',sn:'4 12',c:'',h:h8(.78,.5,14),p:[0,0,.35,0,1,.75,0,3,.8],m:[1,.75,2,.42]},
-{n:'Khrysis',d:'Soul chaude, swing vivant et batterie expressive',b:92,s:.44,hu:.22,r:[.46,.57,.5,.44],k:'0 5.5~.65 7 10 13~.3',sn:'4 12',c:'',h:h8(.72,.5,14),p:[1,8,.35,0,8,.2,3,3,.35],m:[1,.88,2,.58]},
-/* Déviants et expérimentaux */
-{n:'El-P',d:'Rythmiques industrielles, accents irréguliers et saturation',b:94,s:.12,hu:.38,r:[.5,.62,.55,.4],k:'0 3.5~.85 8.5 10 14.5~.45',sn:'4 11.5~.65 12',c:'',h:'1~.35 4~.4 6.5~.3 9~.4 12~.35 15~.3',p:[0,0,.42,0,1,.7,1,8,.3,3,9,.35],m:[1,.8,2,.65,4,.5,5,.5]},
-{n:'DJ Shadow',d:'Breaks fragmentés, percussion organique et contrastes',b:90,s:.32,hu:.3,r:[.45,.62,.52,.4],k:'0 3.5~.5 7 10 14',sn:'4 11.5~.45 12',c:'',h:'0~.4 2~.3 4~.45 6~.3 8~.4 10~.3 12~.45 14~.3',p:[1,8,.4,3,8,.3,0,8,.25],m:[1,.82,2,.5,4,.3]},
-{n:'Prefuse 73',d:'Micro-chops, rythmes hachés et petits accidents',b:98,s:.48,hu:.45,r:[.5,.65,.58,.38],k:'0 2.5~.55 6 9.5~.6 12.5',sn:'3.5~.65 8 11.5~.4 15',c:'',h:'0~.3 1.5~.25 3~.35 5~.25 7~.3 8.5~.25 11~.35 13~.25 15~.3',p:[1,8,.45,3,8,.4,0,8,.3,1,9,.2],m:[1,.8,2,.6,4,.35]},
-{n:'Oddisee',d:'Groove organique, basse ronde et drums souples',b:94,s:.36,hu:.2,r:[.48,.56,.5,.44],k:'0 5 7.5~.5 10 13',sn:'4 12',c:'',h:h8(.7,.5,14),p:[0,0,.25,1,8,.28,3,3,.3],m:[1,.9,2,.6]},
-{n:'The Neptunes',d:'Minimalisme, silences et percussions électroniques',b:100,s:.08,hu:.08,r:[],k:'0 7.5~.7 10',sn:'4 12',c:'4~.4',h:'0~.45 3~.25 8~.45 11~.25 14~.35',p:[0,0,.25,1,5,.25,1,8,.18],m:[1,.9,2,.7]},
-{n:'Jneiro Jarel',d:'Rythmes de travers, textures étranges et décalages',b:88,s:.5,hu:.42,r:[.46,.64,.56,.4],k:'0 4.5~.5 7 10.5~.75 14',sn:'4.5 12.5',c:'',h:'1~.35 3~.45 6~.3 8.5~.4 11~.3 13.5~.4',p:[1,8,.4,3,8,.35,0,8,.25],m:[1,.78,2,.6,4,.35]},
-{n:'Ohbliv',d:'Boucles brumeuses, saturation douce et drums étouffés',b:82,s:.58,hu:.42,r:[.42,.68,.6,.35],k:'0 6.5~.5 10.5~.7',sn:'4.5~.8 12.5~.85',c:'',h:'2~.3 6~.25 10~.3 14~.25',p:[1,8,.5,3,8,.35,0,8,.25],m:[1,.65,2,.45,4,.3]},
-/* Pionniers */
-{n:'Ced-Gee',d:'Rythmes déconstruits, batterie sèche et minimalisme',b:91,s:.18,hu:.22,r:[],k:'0 6.5~.55 10',sn:'4 12',c:'',h:'2~.35 6~.3 10~.35 14~.3',p:[0,0,.2,1,8,.2],m:[1,.75,2,.4]},
-{n:'Paul C',d:'Samples soul, drums bruts et sensation organique',b:93,s:.34,hu:.2,r:[.48,.57,.5,.44],k:'0 3.5~.5 7 10',sn:'4 12',c:'',h:h8(.72,.5,14),p:[1,8,.3,0,8,.22,3,3,.3],m:[1,.9,2,.58]},
-{n:'K-Def',d:'Swing new-yorkais, kicks ronds et snare chaleureuse',b:92,s:.42,hu:.2,r:[.46,.57,.5,.44],k:'0 5.5~.65 10 13~.3',g:'3.5~.18 8.5~.18',sn:'4 12',c:'',h:h8(.72,.5,14),p:[0,0,.25,1,8,.22],m:[1,.9,2,.62]},
-{n:'4th Disciple',d:'Drums martiaux, ambiance sombre et répétition hypnotique',b:88,s:.12,hu:.22,r:[.5,.58,.5,.42],k:'0 8 10',sn:'4 12',c:'',h:'2~.35 6~.35 10~.35 14~.35',p:[0,0,.22,0,1,.7,1,8,.3,1,2,.55],m:[1,.72,2,.4]}
+/* Chaque fiche agit sur les six pistes, le master et les quatre patterns.
+   Les valeurs restent dans les plages des contrôles réellement présents. */
+{n:'9th Wonder',d:'Soul et gospel samplés, chaleur vocale, groove doux mais solide',b:92,s:.18,hu:.12,k:'0 6 10 14~.28',g:'4.5~.16 11.5~.18',sn:'4 12',c:'',h:'0~.48 2~.35 4~.45 6~.34 8~.48 10~.35 12~.45 14~.34',q:[[0,0,.42],[0,1,.48],[0,2,.56],[1,0,.42],[1,1,.42],[1,2,.62],[3,1,.16],[3,2,.42],[3,8,.06],[3,10,.16]],m:[[1,.9],[2,.18],[3,.025],[4,.06],[6,.12],[8,.42],[9,.12],[10,.08]],song:[0,0,1,0,2,3,0],vibe:'soul'},
+{n:'Buckwild',d:'Chops incisifs, contraste entre samples chauds et drums tranchants',b:95,s:.17,hu:.12,k:'0 3.5~.72 7 10 13~.42',g:'5.5~.18 11.5~.16',sn:'4 12',c:'',h:'0~.7 2~.46 4~.65 6~.44 8~.7 10~.46 12~.65 14~.44',q:[[0,0,.44],[0,1,.42],[0,2,.68],[1,0,.46],[1,1,.38],[1,2,.72],[3,1,.2],[3,2,.5],[3,8,.08]],m:[[1,.92],[2,.16],[3,.04],[4,.04],[6,.1],[8,.38],[9,.08],[10,.06]],song:[0,0,1,0,2,3,0],vibe:'chop'},
+{n:'Ced-Gee',d:'Electro-funk anguleux, rythmes mécaniques et accents discontinus',b:100,s:.08,hu:.18,k:'0 6.5~.58 10 14.5~.32',g:'3.5~.16 11.5~.2',sn:'4 12 8.5~.28',c:'6~.25',h:'1~.35 3~.28 5~.38 7~.3 9~.35 11~.28 13~.38 15~.3',q:[[0,0,.35],[0,1,.38],[0,2,.62],[1,0,.52],[1,1,.35],[1,2,.7],[1,6,.12],[3,1,.12],[3,2,.6],[3,6,.08],[3,8,.18]],m:[[1,.96],[2,.12],[3,.14],[4,.1],[6,.18],[8,.48],[9,.26],[10,.16]],song:[0,1,0,2,1,3,0],vibe:'electro'},
+{n:'Da Beatminerz',d:'Drums épais, organiques et poussiéreux, funk sombre et lourd',b:90,s:.13,hu:.18,k:'0 6.5~.88 9 10.5~.46',g:'3.5~.16 11.5~.18',sn:'4 12',c:'',h:'2~.38 6~.36 10~.38 14~.36',q:[[0,0,.34],[0,1,.58],[0,2,.72],[1,0,.4],[1,1,.45],[1,2,.68],[1,6,.1],[3,1,.22],[3,2,.44],[3,8,.2]],m:[[1,.72],[2,.28],[3,.08],[4,.04],[6,.2],[8,.55],[9,.24],[10,.2]],song:[0,0,1,0,2,3,0],vibe:'darkfunk'},
+{n:'DJ Muggs',d:'Boucles psychédéliques, répétition hypnotique et batterie lourde',b:90,s:.13,hu:.16,k:'0 8~.82 10',g:'',sn:'4 12',c:'',h:'2~.38 6~.35 10~.38 14~.35',q:[[0,0,.28],[0,1,.66],[0,2,.62],[1,0,.38],[1,1,.48],[1,2,.72],[1,6,.14],[3,1,.22],[3,2,.42],[3,8,.12]],m:[[1,.68],[2,.32],[3,.1],[4,.12],[5,.16],[6,.18],[8,.5],[9,.22],[10,.18]],song:[0,0,1,0,2,3,0],vibe:'psychedelic'},
+{n:'DJ Premier',d:'Boom-bap sec et autoritaire, précision rythmique et attaques nettes',b:94,s:.17,hu:.08,k:'0 3 10',g:'',sn:'4 12 15~.28',c:'',h:'0~.48 2~.34 4~.46 6~.34 8~.48 10~.34 12~.46 14~.34',q:[[0,0,.4],[0,1,.36],[0,2,.72],[1,0,.46],[1,1,.36],[1,2,.78],[1,6,.08],[3,1,.14],[3,2,.46],[3,8,.04]],m:[[1,.92],[2,.1],[3,.04],[4,.05],[6,.06],[8,.36],[9,.06],[10,.04]],song:[0,0,1,0,2,3,0],vibe:'dry'},
+{n:'Dr. Dre',d:'G-funk californien, batterie propre, ample et parfaitement contrôlée',b:94,s:.1,hu:.08,k:'0 3.5~.86 10',g:'',sn:'4 12',c:'4~.72 12~.72',h:'0~.58 2~.48 4~.58 6~.48 8~.58 10~.48 12~.58 14~.48 15~.38r2',q:[[0,0,.34],[0,1,.58],[0,2,.78],[1,0,.45],[1,1,.4],[1,2,.72],[1,5,.05],[2,1,.28],[2,2,.5],[3,1,.14],[3,2,.52],[3,8,.02]],m:[[1,.98],[2,.12],[3,.025],[4,.06],[6,.05],[8,.32],[9,.03],[10,.02]],song:[0,0,1,0,2,3,0],vibe:'cleanfunk'},
+{n:'Easy Mo Bee',d:'Funk new-yorkais rebondissant, basse ronde et batterie frontale',b:96,s:.16,hu:.12,k:'0 6 10 13.5~.52',g:'',sn:'4 12 15~.28',c:'',h:'0~.68 2~.46 4~.62 6~.44 8~.68 10~.46 12~.62 14~.44',q:[[0,0,.38],[0,1,.52],[0,2,.7],[1,0,.42],[1,1,.4],[1,2,.72],[3,1,.18],[3,2,.58],[3,8,.06]],m:[[1,.9],[2,.16],[3,.05],[4,.04],[6,.1],[8,.4],[9,.08],[10,.06]],song:[0,1,0,2,1,3,0],vibe:'funk'},
+{n:'El-P',d:'Hip-hop industriel, basses abrasives et rythmiques mécaniques',b:102,s:.06,hu:.26,k:'0 3.5~.82 8.5 10 14.5~.4',g:'',sn:'4 11.5~.58 12',c:'',h:'1~.32 4~.38 6.5~.28 9~.38 12~.32 15~.28',q:[[0,0,.28],[0,1,.5],[0,2,.78],[0,6,.18],[1,0,.55],[1,1,.35],[1,2,.8],[1,6,.18],[3,1,.12],[3,2,.65],[3,6,.1],[3,8,.22]],m:[[1,.76],[2,.18],[3,.38],[4,.16],[5,.28],[6,.24],[8,.55],[9,.32],[10,.28]],song:[0,1,0,2,1,3,0],vibe:'industrial'},
+{n:'Erick Sermon',d:'P-Funk élastique, basse bondissante et groove ample et coloré',b:98,s:.18,hu:.1,k:'0 3 6 10 13~.52',g:'',sn:'4 12',c:'4~.35 12~.35',h:'0~.7 2~.48 4~.68 6~.48 8~.7 10~.48 12~.68 14~.48',q:[[0,0,.35],[0,1,.5],[0,2,.78],[1,0,.42],[1,1,.4],[1,2,.72],[2,1,.28],[3,1,.18],[3,2,.62],[3,8,.06]],m:[[1,.98],[2,.14],[3,.08],[4,.04],[6,.08],[8,.42],[9,.08],[10,.08]],song:[0,1,0,2,1,3,0],vibe:'funk'},
+{n:'Havoc',d:'Queensbridge froid et minimal, tension sombre et boucles hypnotiques',b:92,s:.12,hu:.14,k:'0 9.5~.82',g:'',sn:'4 12',c:'',h:'2~.34 6~.3 10~.34 14~.3',q:[[0,0,.28],[0,1,.62],[0,2,.62],[1,0,.38],[1,1,.48],[1,2,.68],[1,6,.12],[3,1,.2],[3,2,.38],[3,8,.14]],m:[[1,.7],[2,.2],[3,.1],[4,.04],[6,.14],[8,.52],[9,.22],[10,.18]],song:[0,0,1,0,2,3,0],vibe:'minimaldark'},
+{n:'J Dilla',d:'Microtiming souple, kicks décentrés, snares légèrement tardives et ghosts vivants',b:86,s:.24,hu:.2,k:'0 3.5~.48 7 10 13.5~.32',g:'2.5~.16 11.5~.2',sn:'4.25~.94 12.25~.9',c:'',h:'0~.42 1.75~.28 4~.4 5.75~.29 8~.42 9.75~.28 12~.4 13.75~.29',p:'7.5~.22',roll:'15~.2r2',q:[[0,0,.38],[0,1,.52],[0,2,.58],[0,3,.9],[0,5,.035],[0,6,.04],[0,8,.12],[0,10,.24],[1,0,.42],[1,1,.46],[1,2,.62],[1,3,.82],[1,5,.045],[1,6,.035],[1,8,.1],[1,10,.2],[3,0,.44],[3,1,.18],[3,2,.45],[3,3,.56],[3,5,.015],[3,6,.02],[3,8,.08],[3,9,.04],[3,10,.28]],m:[[1,.84],[2,.2],[3,.045],[4,.08],[5,.1],[6,.2],[7,.28],[8,.46],[9,.16],[10,.12]],song:[0,1,0,2,1,3,0],vibe:'broken'},
+{n:'Just Blaze',d:'Soul monumentale, batteries explosives et énergie orchestrale',b:96,s:.16,hu:.06,k:'0 3 6 10',g:'',sn:'4 12',c:'4~.62 12~.62',h:'0~.72 2~.55 4~.7 6~.52 8~.72 10~.55 12~.7 14~.52 15~.48',q:[[0,0,.34],[0,1,.54],[0,2,.86],[1,0,.46],[1,1,.38],[1,2,.82],[2,1,.28],[2,3,.66],[3,1,.16],[3,2,.62]],m:[[1,.98],[2,.2],[3,.05],[4,.08],[6,.06],[8,.34],[9,.04],[10,.04]],song:[0,0,1,0,2,3,0],vibe:'anthem'},
+{n:'King Honey',d:'Vaudeville poussiéreux, batterie sèche et petites étrangetés théâtrales',b:93,s:.17,hu:.16,k:'0 6.5~.58 10 14~.25',g:'3.5~.14 11.5~.16',sn:'4 12',c:'',h:'1~.3 4~.42 7~.28 9~.34 12~.4 15~.26',q:[[0,0,.4],[0,1,.48],[0,2,.6],[1,0,.44],[1,1,.38],[1,2,.65],[3,1,.16],[3,2,.48],[3,8,.12]],m:[[1,.82],[2,.18],[3,.06],[4,.16],[6,.16],[8,.48],[9,.18],[10,.12]],song:[0,1,0,2,1,3,0],vibe:'quirky'},
+{n:'Large Professor',d:'Sampling fin, musicalité jazz-soul et équilibre naturel',b:94,s:.18,hu:.12,k:'0 3.5~.5 7 10 11.5~.32',g:'',sn:'4 12',c:'',h:'0~.62 2~.42 4~.58 6~.42 8~.62 10~.42 12~.58 14~.42',q:[[0,0,.42],[0,1,.46],[0,2,.62],[1,0,.42],[1,1,.38],[1,2,.65],[3,1,.16],[3,2,.46],[3,8,.04]],m:[[1,.92],[2,.16],[3,.025],[4,.04],[6,.08],[8,.38],[9,.08],[10,.05]],song:[0,0,1,0,2,3,0],vibe:'jazz'},
+{n:'Lord Finesse',d:'Funk new-yorkais, swing détendu et kicks décalés',b:96,s:.19,hu:.16,k:'0 3.5~.72 7 10 13.5~.34',g:'5.5~.18 11.5~.2',sn:'4 12',c:'',h:'0~.68 2~.46 4~.64 6~.44 8~.68 10~.46 12~.64 14~.44',q:[[0,0,.4],[0,1,.5],[0,2,.65],[1,0,.44],[1,1,.42],[1,2,.68],[3,1,.18],[3,2,.52],[3,8,.08]],m:[[1,.88],[2,.18],[3,.04],[4,.05],[6,.14],[8,.42],[9,.1],[10,.08]],song:[0,0,1,0,2,3,0],vibe:'funk'},
+{n:'Madlib',d:'Exploration de vinyles, grooves bancals et textures volontairement imparfaites',b:89,s:.25,hu:.28,k:'0 5~.72 7.5~.48 10~.82',g:'3.5~.16 11.5~.18',sn:'4~.88 12 13.5~.22',c:'',h:'0~.48 3~.34 6~.46 9~.34 12~.46 14~.32',q:[[0,0,.4],[0,1,.46],[0,2,.54],[0,6,.08],[1,0,.44],[1,1,.4],[1,2,.6],[1,6,.06],[3,1,.28],[3,2,.44],[3,8,.22],[3,10,.3]],m:[[1,.78],[2,.24],[3,.12],[4,.12],[6,.3],[8,.62],[9,.3],[10,.24]],song:[0,1,0,2,1,3,0],vibe:'broken'},
+{n:'Marley Marl',d:'Breakbeats fondateurs, funk direct et snare qui claque',b:98,s:.14,hu:.08,k:'0 3 7 10 11.5~.5',g:'',sn:'4 12 14.5~.28',c:'',h:'0~.72 2~.52 4~.68 6~.5 8~.72 10~.52 12~.68 14~.5',q:[[0,0,.42],[0,1,.4],[0,2,.76],[1,0,.5],[1,1,.36],[1,2,.82],[3,1,.16],[3,2,.58],[3,8,.04]],m:[[1,.96],[2,.12],[3,.04],[4,.04],[6,.08],[8,.36],[9,.06],[10,.04]],song:[0,0,1,0,2,3,0],vibe:'break'},
+{n:'Max Bill',d:'Abstraction angulaire, fragments courts et silences inattendus',b:96,s:.11,hu:.2,k:'0 3.5~.48 8.5 10 14.5~.32',g:'',sn:'4 11.5~.5 12',c:'',h:'1~.32 3~.38 6~.28 8.5~.35 11~.28 13.5~.36',q:[[0,0,.38],[0,1,.4],[0,2,.58],[1,0,.5],[1,1,.34],[1,2,.68],[1,6,.12],[3,1,.14],[3,2,.52],[3,8,.18]],m:[[1,.8],[2,.12],[3,.16],[4,.12],[6,.2],[8,.52],[9,.28],[10,.18]],song:[0,1,0,2,1,3,0],vibe:'abstract'},
+{n:'MF DOOM',d:'Collage poussiéreux, groove décalé, humour sombre et silences malicieux',b:88,s:.22,hu:.12,k:'0 7 10',g:'3.5~.16 11.5~.14',sn:'4 12',c:'',h:'0~.42 2~.28 4~.4 6~.27 8~.42 10~.28 12~.4 14~.27',q:[[0,0,.4],[0,1,.48],[0,2,.56],[1,0,.42],[1,1,.4],[1,2,.62],[3,1,.16],[3,2,.42],[3,8,.14]],m:[[1,.86],[2,.1],[3,.06],[4,.1],[5,.08],[6,.12],[8,.5],[9,.16],[10,.12]],song:[0,1,0,2,3,0],vibe:'quirky'},
+{n:'Nottz',d:'Drums bruts et puissants, groove nerveux et impact frontal',b:96,s:.2,hu:.14,k:'0 3 6 10 11.5~.58 14',g:'',sn:'4 12',c:'',h:'0~.7 2~.48 4~.68 6~.46 8~.7 10~.48 12~.68 14~.46',q:[[0,0,.34],[0,1,.5],[0,2,.84],[1,0,.48],[1,1,.36],[1,2,.82],[1,6,.1],[3,1,.14],[3,2,.58],[3,8,.08]],m:[[1,.9],[2,.14],[3,.08],[4,.04],[6,.12],[8,.42],[9,.08],[10,.08]],song:[0,1,0,2,1,3,0],vibe:'hard'},
+{n:'Nujabes',d:'Jazz, piano et soul contemplatifs, batterie douce et aérée',b:88,s:.22,hu:.14,k:'0 7 10',g:'',sn:'4 12',c:'',h:'2~.44 6~.42 10~.44 14~.42',q:[[0,0,.46],[0,1,.46],[0,2,.48],[1,0,.4],[1,1,.4],[1,2,.55],[1,5,.06],[3,1,.14],[3,2,.36],[3,8,.03]],m:[[1,.9],[2,.32],[3,.015],[4,.12],[5,.18],[6,.1],[8,.36],[9,.06],[10,.04]],song:[0,0,1,0,2,3,0],vibe:'softjazz'},
+{n:'Paul C',d:'Breakbeats précis, séparation nette et son brut mais défini',b:98,s:.13,hu:.08,k:'0 3.5~.48 7 10',g:'',sn:'4 12',c:'',h:'0~.66 2~.46 4~.62 6~.44 8~.66 10~.46 12~.62 14~.44',q:[[0,0,.4],[0,1,.42],[0,2,.74],[1,0,.45],[1,1,.36],[1,2,.78],[3,1,.13],[3,2,.54],[3,8,.02]],m:[[1,.98],[2,.08],[3,.02],[4,.03],[6,.06],[8,.34],[9,.04],[10,.02]],song:[0,0,1,0,2,3,0],vibe:'precise'},
+{n:'Pete Rock',d:'Soul, jazz et cuivres chaleureux, batterie ample et souple',b:92,s:.21,hu:.16,k:'0 7 10 13~.28',g:'5.5~.2 9.5~.18',sn:'4 12',c:'',h:'0~.62 2~.44 4~.6 6~.42 8~.62 10~.44 12~.6 14~.42',q:[[0,0,.42],[0,1,.52],[0,2,.66],[1,0,.44],[1,1,.4],[1,2,.7],[1,5,.06],[3,1,.18],[3,2,.5],[3,8,.06]],m:[[1,.9],[2,.24],[3,.025],[4,.08],[6,.14],[8,.4],[9,.08],[10,.06]],song:[0,0,1,0,2,3,0],vibe:'souljazz'},
+{n:'Prince Paul',d:'Collage ludique et narratif, accents absurdes et batterie espiègle',b:96,s:.2,hu:.22,k:'0 5 8 11.5~.62 14~.32',g:'',sn:'4 12 15.5~.24',c:'6~.3',h:'1~.34 3~.44 5~.34 7~.44 9~.34 11~.44 13~.34 15~.42',q:[[0,0,.42],[0,1,.46],[0,2,.58],[1,0,.44],[1,1,.38],[1,2,.62],[2,1,.2],[3,1,.18],[3,2,.52],[3,8,.14]],m:[[1,.86],[2,.18],[3,.04],[4,.18],[5,.2],[6,.2],[8,.48],[9,.14],[10,.1]],song:[0,1,0,2,1,3,0],vibe:'quirky'},
+{n:'Q-Tip',d:'Jazz-rap minimal, pocket souple et espace autour des frappes',b:94,s:.24,hu:.14,k:'0 3.5~.48 7 10',g:'',sn:'4 12',c:'',h:'2~.42 6~.38 10~.42 14~.38',q:[[0,0,.44],[0,1,.44],[0,2,.52],[1,0,.42],[1,1,.4],[1,2,.58],[3,1,.14],[3,2,.38],[3,8,.03]],m:[[1,.94],[2,.16],[3,.015],[4,.04],[6,.08],[8,.34],[9,.05],[10,.03]],song:[0,0,1,0,2,3,0],vibe:'jazz'},
+{n:'RJD2',d:'Breakbeats cinématographiques, soul orchestrale et contrastes mélodiques',b:96,s:.15,hu:.16,k:'0 3.5~.55 7 10 13.5~.34',g:'',sn:'4 12 15~.22',c:'',h:'0~.62 2~.42 4~.58 6~.4 8~.62 10~.42 12~.58 14~.4',q:[[0,0,.42],[0,1,.5],[0,2,.68],[1,0,.44],[1,1,.4],[1,2,.7],[3,1,.18],[3,2,.52],[3,8,.08]],m:[[1,.9],[2,.28],[3,.04],[4,.18],[5,.2],[6,.14],[8,.4],[9,.08],[10,.06]],song:[0,1,0,2,1,3,0],vibe:'cinematic'},
+{n:'RZA',d:'Shaolin rugueux, drums cassés, tension cinématographique et grain sombre',b:86,s:.16,hu:.2,k:'0 6.5~.86 9~.7',g:'3.5~.18 11.5~.22 14.5~.14',sn:'4 8.5~.26 12',c:'',h:'2~.32 10~.34 14~.28',q:[[0,0,.34],[0,1,.62],[0,2,.68],[0,6,.12],[1,0,.4],[1,1,.5],[1,2,.72],[1,6,.16],[3,1,.2],[3,2,.4],[3,8,.24]],m:[[1,.72],[2,.2],[3,.16],[4,.12],[5,.18],[6,.24],[8,.58],[9,.28],[10,.2]],song:[0,0,1,0,2,3,0],vibe:'dark'},
+{n:'Shock G',d:'P-Funk théâtral, rebond cartoon et percussions exubérantes',b:102,s:.2,hu:.1,k:'0 3 6 10 13.5~.38',g:'',sn:'4 12',c:'4~.52 12~.52',h:'0~.68 2~.5 4~.64 6~.48 8~.68 10~.5 12~.64 14~.48',q:[[0,0,.4],[0,1,.48],[0,2,.7],[1,0,.44],[1,1,.4],[1,2,.72],[2,1,.32],[3,1,.16],[3,2,.62],[3,8,.06]],m:[[1,.98],[2,.16],[3,.04],[4,.12],[6,.1],[8,.38],[9,.08],[10,.05]],song:[0,1,0,2,1,3,0],vibe:'funk'},
+{n:'Showbiz',d:'Bronx brut et austère, boucles jazz sombres et répétition hypnotique',b:91,s:.14,hu:.12,k:'0 3 6.5~.66 10',g:'',sn:'4 12 15~.2',c:'',h:'0~.55 2~.38 4~.52 6~.36 8~.55 10~.38 12~.52 14~.36',q:[[0,0,.3],[0,1,.62],[0,2,.68],[1,0,.4],[1,1,.48],[1,2,.72],[1,6,.08],[3,1,.18],[3,2,.4],[3,8,.12]],m:[[1,.78],[2,.2],[3,.08],[4,.03],[6,.12],[8,.5],[9,.2],[10,.14]],song:[0,0,1,0,2,3,0],vibe:'dark'},
+{n:'The Alchemist',d:'Fragments obscurs, boucles obsessionnelles et atmosphères mélancoliques',b:90,s:.14,hu:.18,k:'0 7.5~.82 10',g:'',sn:'4 12',c:'',h:'2~.32 6~.36 10~.32 14~.44',q:[[0,0,.32],[0,1,.62],[0,2,.58],[1,0,.4],[1,1,.46],[1,2,.62],[1,6,.08],[3,1,.24],[3,2,.38],[3,8,.16]],m:[[1,.74],[2,.24],[3,.08],[4,.12],[5,.18],[6,.18],[8,.56],[9,.26],[10,.18]],song:[0,0,1,0,2,3,0],vibe:'dusty'},
+{n:'The Bomb Squad',d:'Collage funk historique, couches rythmiques denses et coupures nerveuses',b:104,s:.1,hu:.14,k:'0 3 6 8.5~.58 10 14',g:'',sn:'4 8 12 15~.28',c:'4~.46 12~.46',h:'0~.62 1.5~.28 3~.5 4~.58 6~.48 7.5~.28 8~.6 10~.48 12~.58 14~.48',q:[[0,0,.38],[0,1,.44],[0,2,.82],[1,0,.46],[1,1,.38],[1,2,.82],[1,6,.08],[2,1,.25],[2,2,.68],[3,1,.12],[3,2,.68],[3,8,.08]],m:[[1,.9],[2,.14],[3,.16],[4,.08],[6,.18],[8,.48],[9,.2],[10,.16]],song:[0,1,0,2,1,3,0],vibe:'dense'},
+{n:'4th Disciple',d:'Wu martial et rituel, tension austère et accents métalliques',b:88,s:.14,hu:.18,k:'0 8 10',g:'',sn:'4 12',c:'',h:'2~.32 6~.3 10~.32 14~.3',q:[[0,0,.3],[0,1,.62],[0,2,.68],[1,0,.42],[1,1,.48],[1,2,.76],[1,6,.18],[3,1,.2],[3,2,.4],[3,8,.22]],m:[[1,.7],[2,.24],[3,.14],[4,.1],[5,.14],[6,.22],[8,.58],[9,.26],[10,.2]],song:[0,0,1,0,2,3,0],vibe:'ritual'},
+{n:'Heat Sensor',d:'Électronique hip-hop froide, breakbeats nerveux et texture numérique',b:98,s:.09,hu:.22,k:'0 3.5~.62 8 10 14.5~.32',g:'',sn:'4 11.5~.42 12',c:'',h:'0~.34 2.5~.28 4~.34 6~.28 8~.34 10.5~.28 12~.34 14~.28',q:[[0,0,.3],[0,1,.4],[0,2,.7],[0,6,.12],[1,0,.5],[1,1,.34],[1,2,.72],[1,6,.16],[3,1,.1],[3,2,.6],[3,6,.08],[3,8,.2]],m:[[1,.86],[2,.1],[3,.18],[4,.16],[5,.2],[6,.18],[8,.56],[9,.34],[10,.22]],song:[0,1,0,2,1,3,0],vibe:'electro'},
 ];
 S.sort((a,b)=>a.n.localeCompare(b.n,'fr'));
-function build(m){if(m.f==='LF'){const s=LF();s.T[1].p[5]=.035;s.M[2]=.18;return s}const s=blank(),t=s.T;s.bpm=m.b;s.swing=Math.min(m.s,.42);s.H[0]=L(m.k);s.H[0].push(...L(m.g).map(h=>({...h,g:1})));s.H[1]=L(m.sn);s.H[2]=L(m.c);s.H[3]=L(m.h);
-/* Backbeat lisible : les frappes principales restent sur 2 et 4.
-   Les ghost notes sont conservées seulement si elles restent discrètes. */
-s.H[1].forEach(h=>{if(Math.abs(h.f*16-4)>.01&&Math.abs(h.f*16-12)>.01){h.v=Math.min(h.v,.42);h.f=Math.round(h.f*32)/32;}});
-(m.r||[]).forEach((v,i)=>{t[i].p[11]=v});const pp=m.p||[];for(let i=0;i+2<pp.length;i+=3)t[pp[i]].p[pp[i+1]]=pp[i+2];(m.q||[]).forEach(([ti,pi,v])=>{if(t[ti]&&Number.isInteger(pi))t[ti].p[pi]=v});
-/* Les modèles gardent leur couleur, mais les snares restent sèches. */
-t[1].p[5]=Math.min(t[1].p[5],.055);t[2].p[5]=Math.min(t[2].p[5],.09);t[3].p[5]=Math.min(t[3].p[5],.035);
-s.M[6]=m.hu||0;for(let i=0;i+1<(m.m||[]).length;i+=2)s.M[m.m[i]]=m.m[i+1];
-s.M[2]=Math.min(s.M[2],.24);return s}
+function cloneLanes(lanes){return lanes.map(a=>a.map(h=>({...h})));}
+function addAt(lane,step,vel,extra){const f=step/16;if(!lane.some(h=>Math.abs(h.f-f)<.009))lane.push(hit(step,vel,extra));lane.sort((a,b)=>a.f-b.f)}
+function makeFourPatterns(m,base){
+ const A=cloneLanes(base),B=cloneLanes(base),C=cloneLanes(base),D=cloneLanes(base);
+ const funk=['funk','cleanfunk','anthem','darkfunk','dense'].includes(m.vibe);
+ const broken=['broken','abstract','electro','industrial','quirky'].includes(m.vibe);
+ // B — flip : variation de placement et réponse de percussion.
+ addAt(B[0],m.bk==null?(broken?5.5:funk?6:13.5):m.bk,broken?.34:.42);
+ if(B[3].length)addAt(B[3],m.bh==null?(broken?7.5:funk?15:11):m.bh,.25);
+ if(B[4].length===0 && ['funk','quirky','dense','broken'].includes(m.vibe))addAt(B[4],12,.28);
+ // C — pocket : on retire des éléments pour laisser respirer le motif.
+ C[0]=C[0].filter((h,i)=>i===0 || (h.f*16<8 && i%2===0));
+ C[3]=C[3].filter((h,i)=>i%2===0);
+ C[2]=C[2].filter((h,i)=>i===0);
+ C[4]=[];C[5]=[];
+ // D — reprise pleine : accents ciblés, jamais une mitraillette automatique.
+ addAt(D[0],m.dk==null?(broken?14.5:funk?13:5.5):m.dk,.3);
+ addAt(D[1],m.ds==null?(broken?10.5:funk?15:14.5):m.ds,.24);
+ if(m.vibe!=='minimaldark'&&m.vibe!=='dry'&&m.vibe!=='softjazz')addAt(D[2],12,.3);
+ if(!['minimaldark','dark','ritual','dusty','dry','softjazz'].includes(m.vibe))addAt(D[3],15,.28,{o:1});
+ if(['funk','dense','anthem','cinematic','quirky','industrial','electro'].includes(m.vibe))addAt(D[4],m.dp==null?7.5:m.dp,.34);
+ if(['anthem','dense','industrial','electro','quirky','broken'].includes(m.vibe))addAt(D[5],15,.24,{r:2});
+ return [A,B,C,D].map(cloneLanes);
+}
+function build(m){
+ const s=blank(),t=s.T;s.bpm=m.b;s.swing=m.s;s.fx=true;s.crushOn=(m.m?.some(([i,v])=>i===10&&v>.06))||false;
+ const base=[L(m.k),L(m.sn),L(m.c),L(m.h),L(m.p),L(m.roll)];
+ base[0].push(...L(m.g).map(h=>({...h,g:1})));
+ base[1].forEach(h=>{if(Math.abs(h.f*16-4)>.01&&Math.abs(h.f*16-12)>.01)h.v=Math.min(h.v,.42)});
+ (m.q||[]).forEach(([ti,pi,v])=>{if(t[ti]&&Number.isInteger(pi)&&pi<t[ti].p.length)t[ti].p[pi]=v});
+ // Master settings belong to the preset, not to the previous model.
+ M.p.splice(0,M.p.length,...BASE.M);
+ (m.m||[]).forEach(([i,v])=>{if(Number.isInteger(i)&&i<M.p.length)M.p[i]=v});
+ s.M=M.p.slice();
+ s.patterns=makeFourPatterns(m,base);s.H=cloneLanes(s.patterns[0]);s.song=(m.song||[0,0,1,0,2,3,0]).slice();s.activePattern=0;
+ return s;
+}
 function vary(s,mode){if(mode==='fidèle')return s;const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-/* Libre : conserve le squelette, mais fait respirer les accents et le timing. */
-s.H.forEach((lane,i)=>lane.forEach(h=>{if(i!==1)h.f=clamp(h.f+rand(-.004,.004),0,.99);h.v=clamp(h.v*rand(.9,1.08),.12,1);if(i===3&&Math.random()<.12)h.c=.75}));
-s.swing=clamp(s.swing+rand(-.06,.06),0,.48);s.M[6]=clamp(s.M[6]+rand(.02,.06),0,.45);
-if(mode==='mutant'){
-/* Mutant : plus nerveux, mais conserve un kick lisible et le backbeat. */
-s.bpm=clamp(Math.round(s.bpm+rand(-5,6)),65,140);s.swing=clamp(s.swing+rand(-.08,.08),0,.55);
-s.H[0].forEach(h=>{if(Math.random()<.22)h.f=clamp(h.f+rand(-.025,.025),0,.98)});
-s.H[3].forEach(h=>{if(Math.random()<.25)h.v=clamp(h.v*rand(.65,1.2),.12,1)});
-if(Math.random()<.75){const lane=Math.random()<.7?0:3,step=Math.floor(rand(1,16));if(!s.H[lane].some(h=>Math.abs(h.f-step/16)<.025))s.H[lane].push({f:step/16,v:rand(.25,.65)});}
-if(Math.random()<.45&&s.H[0].length>2)s.H[0].splice(Math.floor(rand(1,s.H[0].length)),1);
-s.H.forEach(a=>a.sort((x,y)=>x.f-y.f));s.M[6]=clamp(s.M[6]+rand(.08,.2),0,.8);
-}return s}
+ const all=s.patterns&&s.patterns.length?s.patterns:[s.H];
+ all.forEach((pat,pi)=>pat.forEach((lane,i)=>lane.forEach(h=>{if(i!==1)h.f=clamp(h.f+rand(-.004,.004),0,.99);h.v=clamp(h.v*rand(.9,1.08),.1,1);if(i===3&&Math.random()<.08)h.c=.75})));
+ s.patterns=all;
+ if(mode==='mutant'){
+  s.bpm=clamp(Math.round(s.bpm+rand(-5,6)),65,140);s.swing=clamp(s.swing+rand(-.06,.06),0,.5);
+  s.patterns.forEach((pat,pi)=>{pat[0].forEach(h=>{if(Math.random()<.18)h.f=clamp(h.f+rand(-.018,.018),0,.98)});pat[3].forEach(h=>{if(Math.random()<.2)h.v=clamp(h.v*rand(.65,1.2),.1,1)});if(Math.random()<.45)addAt(pat[Math.random()<.65?0:3],Math.floor(rand(1,16)),rand(.22,.55));});
+ }
+ s.H=cloneLanes(s.patterns[0]);return s;
+}
 window.__ALA={S,build,vary};
 const _as=applyState;applyState=function(s){const d=$('mdesc');if(d)d.textContent='';return _as(s)};
 const g=$('al');
 if(g){const wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:12px;color:var(--mut)';wrap.innerHTML='<label for="alv">Variation</label><select id="alv" style="flex:1;min-width:0;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:8px;font:inherit"><option value="fidèle">Fidèle</option><option value="libre">Libre</option><option value="mutant">Mutant</option></select>';
-g.parentNode.insertBefore(wrap,g);S.forEach(m=>{const b=document.createElement('button');b.textContent=m.n;b.onclick=()=>{prevS=state();const mode=$('alv').value;const preset=(m.n==='MF DOOM'?buildMFDOOM():m.n==='RZA'?buildRZA():vary(build(m),mode));applyState(preset);$('mdesc').textContent=m.n+' · '+m.d+(m.n==='MF DOOM'?' · 4 patterns arrangés A→B→C→D':m.n==='RZA'?' · 4 patterns · arrangement A→A→B→A→C→D→A':' · '+mode);$('mb').hidden=false;$('sv').hidden=true};g.appendChild(b)})}
+g.parentNode.insertBefore(wrap,g);S.forEach(m=>{const b=document.createElement('button');b.textContent=m.n;b.onclick=()=>{prevS=state();const mode=$('alv').value;const preset=(m.n==='MF DOOM'?buildMFDOOM():vary(build(m),mode));applyState(preset);$('mdesc').textContent=m.n+' · '+m.d+(m.n==='MF DOOM'?' · 4 patterns arrangés A→B→C→D':' · '+mode);$('mb').hidden=false;$('sv').hidden=true};g.appendChild(b)})}
 })();
 
 /* Bibliothèque personnelle : les sons chargés sur les pistes restent dans le navigateur (IndexedDB). */
@@ -1737,4 +1833,13 @@ input[type=range]{accent-color:#ff7139!important}
   filter:drop-shadow(0 0 2px #FF7139)!important;
 }
 
+</style>
+
+<style>
+/* Celluloïd Circles identity — exact supplied logo artwork */
+.brand{display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:390px!important;min-height:0!important;
+  margin:0 auto 9px!important;padding:0!important}
+.brand-poster-logo{display:block!important;width:100%!important;height:auto!important;
+  max-height:110px!important;object-fit:contain!important}
 </style>
