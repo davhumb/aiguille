@@ -154,6 +154,46 @@
       "id": "kick-31",
       "name": "Kick 31",
       "url": "sounds/kicks/RZA Kick (203).wav"
+    },
+    {
+      "id": "kick-funk-01",
+      "name": "Kick Funk 1",
+      "url": "sounds/kicks/Kick Funk 1.wav"
+    },
+    {
+      "id": "kick-funk-02",
+      "name": "Kick Funk 2",
+      "url": "sounds/kicks/Kick Funk 2.wav"
+    },
+    {
+      "id": "kick-funk-03",
+      "name": "Kick Funk 3",
+      "url": "sounds/kicks/Kick Funk 3.wav"
+    },
+    {
+      "id": "kick-funk-04",
+      "name": "Kick Funk 4",
+      "url": "sounds/kicks/Kick Funk 4.wav"
+    },
+    {
+      "id": "kick-funk-05",
+      "name": "Kick Funk 5",
+      "url": "sounds/kicks/Kick Funk 5.wav"
+    },
+    {
+      "id": "kick-funk-06",
+      "name": "Kick Funk 6",
+      "url": "sounds/kicks/Kick Funk 6.wav"
+    },
+    {
+      "id": "kick-funk-07",
+      "name": "Kick Funk 7",
+      "url": "sounds/kicks/Kick Funk 7.wav"
+    },
+    {
+      "id": "kick-funk-08",
+      "name": "Kick Funk 8",
+      "url": "sounds/kicks/Kick Funk 8.wav"
     }
   ],
   "snares": [
@@ -361,6 +401,31 @@
       "id": "snare-41",
       "name": "Snare 41",
       "url": "sounds/snares/Snare.wav"
+    },
+    {
+      "id": "snare-funk-01",
+      "name": "Snare Funk 1",
+      "url": "sounds/snares/Snare Funk 1.wav"
+    },
+    {
+      "id": "snare-funk-02",
+      "name": "Snare Funk 2",
+      "url": "sounds/snares/Snare Funk 2.wav"
+    },
+    {
+      "id": "snare-funk-03",
+      "name": "Snare Funk 3",
+      "url": "sounds/snares/Snare Funk 3.wav"
+    },
+    {
+      "id": "snare-funk-04",
+      "name": "Snare Funk 4",
+      "url": "sounds/snares/Snare Funk 4.wav"
+    },
+    {
+      "id": "snare-funk-05",
+      "name": "Snare Funk 5",
+      "url": "sounds/snares/Snare Funk 5.wav"
     }
   ],
   "hihats": [
@@ -498,6 +563,11 @@
       "id": "hihat-27",
       "name": "Hi-hat 27",
       "url": "sounds/hats/RZA Closed Hat (153).wav"
+    },
+    {
+      "id": "hihat-root-01",
+      "name": "Hi-hat · Hat.wav",
+      "url": "sounds/Hat.wav"
     }
   ],
   "claps": [
@@ -542,6 +612,73 @@
       "id": "roll-01",
       "name": "Roll 01",
       "url": "sounds/rolls/Fill.wav"
+    }
+  ],
+  "percu": [
+    {
+      "id": "percu-metal-01",
+      "name": "Metal Funk 1",
+      "url": "sounds/percu/Metal Funk 1.wav"
+    },
+    {
+      "id": "percu-metal-02",
+      "name": "Metal Funk 2",
+      "url": "sounds/percu/Metal Funk 2.wav"
+    },
+    {
+      "id": "percu-funk-01",
+      "name": "Perc Funk 1",
+      "url": "sounds/percu/Perc Funk 1.wav"
+    },
+    {
+      "id": "percu-funk-02",
+      "name": "Perc Funk 2",
+      "url": "sounds/percu/Perc Funk 2.wav"
+    },
+    {
+      "id": "percu-funk-03",
+      "name": "Perc Funk 3",
+      "url": "sounds/percu/Perc Funk 3.wav"
+    },
+    {
+      "id": "percu-funk-04",
+      "name": "Perc Funk 4",
+      "url": "sounds/percu/Perc Funk 4.wav"
+    },
+    {
+      "id": "percu-funk-05",
+      "name": "Perc Funk 5",
+      "url": "sounds/percu/Perc Funk 5.wav"
+    },
+    {
+      "id": "percu-funk-06",
+      "name": "Perc Funk 6",
+      "url": "sounds/percu/Perc Funk 6.wav"
+    },
+    {
+      "id": "percu-funk-07",
+      "name": "Perc Funk 7",
+      "url": "sounds/percu/Perc Funk 7.wav"
+    },
+    {
+      "id": "percu-shaker-01",
+      "name": "Shaker Funk 1",
+      "url": "sounds/percu/Shaker Funk 1.wav"
+    },
+    {
+      "id": "percu-shaker-02",
+      "name": "Shaker Funk 2",
+      "url": "sounds/percu/Shaker Funk 2.wav"
+    },
+    {
+      "id": "percu-shaker-03",
+      "name": "Shaker Funk 3",
+      "url": "sounds/percu/Shaker Funk 3.wav"
+    },
+    {
+      "id": "percu-shaker-04",
+      "name": "Shaker Funk 4",
+      "url": "sounds/percu/Shaker Funk 4.wav"
     }
   ]
 }
