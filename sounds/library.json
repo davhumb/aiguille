@@ -610,8 +610,78 @@
   "rolls": [
     {
       "id": "roll-01",
-      "name": "Roll 01",
+      "name": "CHARLES EARLAND-NEVER CAN SAY (FILL))GOODBYE",
+      "url": "sounds/rolls/CHARLES EARLAND-NEVER CAN SAY (FILL))GOODBYE.wav"
+    },
+    {
+      "id": "roll-02",
+      "name": "Fill",
       "url": "sounds/rolls/Fill.wav"
+    },
+    {
+      "id": "roll-03",
+      "name": "JACKY GIORDANO-MAGOLIA(FILL)",
+      "url": "sounds/rolls/JACKY GIORDANO-MAGOLIA(FILL).wav"
+    },
+    {
+      "id": "roll-04",
+      "name": "JACKY GIORDANO-STEEL MONGOES(FILL)",
+      "url": "sounds/rolls/JACKY GIORDANO-STEEL MONGOES(FILL).wav"
+    },
+    {
+      "id": "roll-05",
+      "name": "MALCOM CATTO-BREAK#1(FILL)",
+      "url": "sounds/rolls/MALCOM CATTO-BREAK#1(FILL).wav"
+    },
+    {
+      "id": "roll-06",
+      "name": "MALCOM CATTO-BREAK#44(FILL)",
+      "url": "sounds/rolls/MALCOM CATTO-BREAK#44(FILL).wav"
+    },
+    {
+      "id": "roll-07",
+      "name": "MALCOM CATTO-BREAK#8(FILL)",
+      "url": "sounds/rolls/MALCOM CATTO-BREAK#8(FILL).wav"
+    },
+    {
+      "id": "roll-08",
+      "name": "MOXY-YOUNG LEGS(FILL)",
+      "url": "sounds/rolls/MOXY-YOUNG LEGS(FILL).wav"
+    },
+    {
+      "id": "roll-09",
+      "name": "SHU-BI-DUA-OUTRO(FILL)",
+      "url": "sounds/rolls/SHU-BI-DUA-OUTRO(FILL).wav"
+    },
+    {
+      "id": "roll-10",
+      "name": "STUNTROCK-WOMAN(FILL)",
+      "url": "sounds/rolls/STUNTROCK-WOMAN(FILL).wav"
+    },
+    {
+      "id": "roll-11",
+      "name": "THE ROAD-BETTER BE SURE(FILL)",
+      "url": "sounds/rolls/THE ROAD-BETTER BE SURE(FILL).wav"
+    },
+    {
+      "id": "roll-12",
+      "name": "UNKNOWN ARTIST-DRUM PATTERNS B06-B10(FILL)#2",
+      "url": "sounds/rolls/UNKNOWN ARTIST-DRUM PATTERNS B06-B10(FILL)#2.wav"
+    },
+    {
+      "id": "roll-13",
+      "name": "UNKNOWN ARTIST-DRUM PATTERNS B06-B10(FILL)#3",
+      "url": "sounds/rolls/UNKNOWN ARTIST-DRUM PATTERNS B06-B10(FILL)#3.wav"
+    },
+    {
+      "id": "roll-14",
+      "name": "UNKNOWN ARTIST-DRUM PATTERNS B06-B10(FILL)",
+      "url": "sounds/rolls/UNKNOWN ARTIST-DRUM PATTERNS B06-B10(FILL).wav"
+    },
+    {
+      "id": "roll-15",
+      "name": "UNKNOWN ARTIST-OPTICAL SHOPLOOKIN' GOOD",
+      "url": "sounds/rolls/UNKNOWN ARTIST-OPTICAL SHOPLOOKIN' GOOD.wav"
     }
   ],
   "percu": [
